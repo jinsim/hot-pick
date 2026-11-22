@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "task": "Sanitize pasted HTML and verify public attack and normal fixtures",
+  "workspace": ".",
+  "source": {
+    "repo": "cure53/DOMPurify",
+    "commit": "f8bd12e111f5e6a87b32531c3a9db8aa27803c82"
+  },
+  "steps": [
+    {
+      "name": "Runtime version",
+      "argv": [
+        "node",
+        "--version"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "Exact expected HTML, DOM allowlist, URL protocol, idempotence and invalid types",
+      "argv": [
+        "node",
+        "verify.cjs"
+      ]
+    }
+  ],
+  "artifacts": [
+    "sanitize.cjs",
+    "verify.cjs",
+    "results.json",
+    "package-lock.json",
+    "review.json"
+  ]
+}

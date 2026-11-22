@@ -156,10 +156,32 @@ test('fallback without public queries does not transmit intent; failures and exc
  const c=await fixture(t);await c.publish({cards:{ui:card('ui','description: keyboard')},trends:{}});
  const task={operations:[{intent:'private',keywords:['phoneme']}]};const r=await c.route(task);c.client.discover=()=>{throw Error('must not search');};await c.discoverMissing(r,task);assert.equal(r.operations[0].discovery.status,'needs_public_queries');
  task.operations[0].discovery_queries=['phonetics'];const failing=await c.route(task);await c.discoverMissing(failing,task);assert.equal(failing.operations[0].discovery.searches[0].error,'discovery_failed');assert.equal(failing.status,'no_matches');
- task.operations[0].exclude_repos=['DMORT27/PANPHON'];const filtered=await c.route(task);c.client.discover=async()=>({candidates:[{repo:'dmort27/panphon',license:'MIT'},{repo:'x/y',license:null}]});await c.discoverMissing(filtered,task);assert.equal(filtered.operations[0].discovery.candidates.length,0);
+ task.operations[0].exclude_repos=['DMORT27/PANPHON'];const filtered=await c.route(task);c.client.discover=async()=>({candidates:[{repo:'dmort27/panphon',license:'MIT'},{repo:'x/y',license:null}]});await c.discoverMissing(filtered,task);assert.equal(filtered.operations[0].discovery.candidates.length,1);assert.equal(filtered.operations[0].discovery.candidates[0].id,'x/y');assert.equal(filtered.operations[0].discovery.candidates[0].license_review_required,true);
 });
 test('fallback is bounded before any search and rejects malformed public queries',async t=>{
  const c=await fixture(t);let calls=0;c.client.discover=async()=>{calls++;};
  for(const queries of [['a','b','c'],[null],['x'.repeat(201)]]){const task={operations:[{intent:'x',keywords:['absent'],discovery_queries:queries}]};await assert.rejects(c.discoverMissing(await c.route(task),task),/discovery_queries/);}
  const task={operations:Array.from({length:5},(_,i)=>({intent:'x',keywords:['absent'],discovery_queries:['q'+i]}))};await assert.rejects(c.discoverMissing(await c.route(task),task),/four/);assert.equal(calls,0);
+});
+
+test('reviewed false positives resume in one trace and outcome events preserve prior rejections',async t=>{
+ const c=await fixture(t);await c.publish({cards:{ui:card('ui','description: point boundary keyboard')},trends:{}});
+ const task={operations:[{intent:'geospatial boundaries',keywords:['point','boundary'],constraints:['holes'],discovery_queries:['geospatial engine']}]};const r=await c.route(task);
+ c.client.discover=async()=>({candidates:[{repo:'geo/engine',license:'MIT'}]});
+ await assert.rejects(c.resumeDiscovery(r.trace_id,task),/Review and reject/);
+ const file=path.join(c.root,'event.json');await fs.writeFile(file,JSON.stringify({trace_id:r.trace_id,decisions:[{id:'ui',status:'rejected',reason:'UI boundary guidance cannot implement GeoJSON'}]}));await c.record(file);
+ const resumed=await c.resumeDiscovery(r.trace_id,task);assert.equal(resumed.trace_id,r.trace_id);assert.equal(resumed.status,'discovery_candidates_only');assert.equal(resumed.operations[0].discovery.reason,'all_catalog_candidates_rejected');assert.equal(resumed.evidence,undefined);
+ await fs.writeFile(file,JSON.stringify({trace_id:r.trace_id,decisions:[{id:'geo/engine',status:'used',source:{repo:'geo/engine',commit:'c'.repeat(40)},reason:'applied',artifacts:['result.json'],checks:['holes excluded']}]}));await c.record(file);
+ const saved=JSON.parse(await fs.readFile(path.join(c.root,'traces',r.trace_id+'.json')));assert.deepEqual(saved.host_reported_outcome.decisions.map(d=>d.status),['rejected','used']);assert.ok(saved.evidence.ui);
+ await assert.rejects(c.resumeDiscovery(r.trace_id,{operations:[{...task.operations[0],constraints:['different task']}]}),/preserve original/);
+});
+test('implementation follow-up keeps useful guidance and verifies licenses classified as unknown by GitHub',async t=>{
+ const c=await fixture(t);await c.publish({cards:{guide:card('guide','description: html sanitizer guidance')},trends:{}});
+ const task={operations:[{intent:'sanitize rich text',keywords:['html','sanitizer'],discovery_queries:['html sanitizer']}]};const r=await c.route(task);
+ c.client.discover=async()=>({candidates:[{repo:'x/library',license:'NOASSERTION'}]});
+ task.operations[0].discovery_reason='Guidance lacks a runnable sanitizer';const resumed=await c.resumeDiscovery(r.trace_id,task);assert.equal(resumed.operations[0].candidates[0].id,'guide');assert.equal(resumed.operations[0].discovery.reason,task.operations[0].discovery_reason);
+ const event={trace_id:r.trace_id,decisions:[{id:'x/library',status:'used',source:{repo:'x/library',commit:'c'.repeat(40)},reason:'Applied',artifacts:['result'],checks:['passed']}]},file=path.join(c.root,'event.json');await fs.writeFile(file,JSON.stringify(event));await assert.rejects(c.record(file),/license_review/);
+ event.decisions[0].license_review={license:'BSD-3-Clause',evidence:'https://github.com/x/library/blob/'+ 'c'.repeat(40)+'/LICENCE'};await fs.writeFile(file,JSON.stringify(event));assert.equal((await c.record(file)).recorded,true);
+ // Query refinement retains provenance of previously discovered candidates, without flooding response.
+ task.operations[0].discovery_queries=['another public query'];c.client.discover=async()=>({candidates:[{repo:'new/lib',license:'MIT'}]});await c.resumeDiscovery(r.trace_id,task);assert.equal((await c.record(file)).recorded,true);
 });

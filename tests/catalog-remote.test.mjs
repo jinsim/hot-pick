@@ -38,3 +38,14 @@ test('remote detail needs only the saved trace and exposes no private snapshot f
   assert.equal(candidate.ready,undefined);
   assert.equal(candidate.instructions,undefined);
 });
+
+test('a fresh cache bootstraps the verified public index without per-session connection setup',async t=>{
+ const cache=await fs.mkdtemp(path.join(os.tmpdir(),'hp-bootstrap-'));t.after(()=>fs.rm(cache,{recursive:true,force:true}));const file=path.join(cache,'task.json');await fs.writeFile(file,JSON.stringify({operations:[{intent:'private untouched text',keywords:['keyboard','focus']}]}));
+ const r=await catalogCommand('catalog-route',[],{cache,file,fetch:async(url,init)=>{assert.equal(url,'https://jinsim-hot-pick.web.app/index.json');assert.equal(init.headers.Authorization,undefined);assert.equal(init.body,undefined);return Response.json(publicSnapshot(source()));}});
+ assert.equal(r.catalog_origin,'https://jinsim-hot-pick.web.app/index.json');assert.equal(r.operations[0].candidates[0].name,'ui');
+});
+test('an unavailable cold catalog does not block explicit public GitHub fallback or conceal the outage',async t=>{
+ const cache=await fs.mkdtemp(path.join(os.tmpdir(),'hp-bootstrap-outage-'));t.after(()=>fs.rm(cache,{recursive:true,force:true}));const file=path.join(cache,'task.json');await fs.writeFile(file,JSON.stringify({operations:[{intent:'private task',keywords:['geojson'],discovery_queries:['geospatial engine']}]}));
+ const calls=[];const r=await catalogCommand('catalog-route',[],{cache,file,discover:true,fetch:async(url)=>{calls.push(url);if(url.includes('/search/repositories?'))return Response.json({items:[{full_name:'geo/engine',license:{spdx_id:'MIT'},stargazers_count:20}]});return new Response('unavailable',{status:503});}});
+ assert.equal(r.status,'discovery_candidates_only');assert.equal(r.operations[0].diagnostic.reason,'catalog_unavailable');assert.equal(r.operations[0].discovery.candidates[0].repo,'geo/engine');assert.ok(r.warnings.some(w=>w.startsWith('catalog_unavailable:')));assert.ok(calls.every(url=>!url.includes('private')));
+});

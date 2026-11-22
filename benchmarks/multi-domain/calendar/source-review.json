@@ -1,0 +1,22 @@
+{
+  "reviewed_at": "2026-11-29T02:20:51.555193+00:00",
+  "source": {
+    "repo": "dateutil/dateutil",
+    "commit": "1ae807774053c071acc9e7d3d27778fba0a7773e",
+    "tag": "2.9.0.post0",
+    "license": "BSD-3-Clause (entire source; post-2017 additionally Apache-2.0)",
+    "license_evidence": "https://github.com/dateutil/dateutil/blob/1ae807774053c071acc9e7d3d27778fba0a7773e/LICENSE"
+  },
+  "review": [
+    "Reviewed source __init__, _common, rrule constructor/iteration/exdate and packaging manifests before execution.",
+    "rrule directly imports only six and standard library for this programmatic API; parser/tz modules are not invoked.",
+    "No setup.py/build hooks will execute; source imported directly from acquired pinned checkout.",
+    "Reviewed six 1.17.0 wheel source, METADATA and MIT LICENSE before import; no runtime dependencies. six dynamic import compatibility helpers present, no automatic network/subprocess execution observed.",
+    "Use local copied OS TZif file, record hash rather than rely on changing system timezone resolution."
+  ],
+  "pins": {
+    "six_wheel_sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+    "New_York_tzif_sha256": "e9ed07d7bee0c76a9d442d091ef1f01668fee7c4f26014c0a868b19fe6c18a95",
+    "python": "3.11.6 (v3.11.6:8b6ee5ba3b, Oct  2 2023, 11:18:21) [Clang 13.0.0 (clang-1300.0.29.30)]"
+  }
+}

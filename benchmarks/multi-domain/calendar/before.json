@@ -1,0 +1,25 @@
+{
+  "timezone": "America/New_York",
+  "dtstart": "2026-03-01T09:00:00-05:00",
+  "rrule": "FREQ=WEEKLY;BYDAY=SU;COUNT=4",
+  "count_semantics": "Four candidates before exclusions; excluded dates are not replenished",
+  "excluded_dates": [],
+  "occurrences": [
+    {
+      "local": "2026-03-01T09:00:00-05:00",
+      "utc": "2026-03-01T14:00:00Z"
+    },
+    {
+      "local": "2026-03-08T09:00:00-04:00",
+      "utc": "2026-03-08T13:00:00Z"
+    },
+    {
+      "local": "2026-03-15T09:00:00-04:00",
+      "utc": "2026-03-15T13:00:00Z"
+    },
+    {
+      "local": "2026-03-22T09:00:00-04:00",
+      "utc": "2026-03-22T13:00:00Z"
+    }
+  ]
+}

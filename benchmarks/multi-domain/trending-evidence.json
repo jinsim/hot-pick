@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-11-29T02:18:00.851Z",
+  "catalog_updated_at": "2026-11-29T02:01:12.502Z",
+  "cards": 2881,
+  "trending_sources": [
+    {
+      "url": "https://github.com/trending?since=daily",
+      "checked_at": "2026-11-29T02:00:59.438Z",
+      "repositories": 16
+    },
+    {
+      "url": "https://github.com/trending?since=weekly",
+      "checked_at": "2026-11-29T02:01:00.594Z",
+      "repositories": 15
+    },
+    {
+      "url": "https://github.com/trending?since=monthly",
+      "checked_at": "2026-11-29T02:01:02.001Z",
+      "repositories": 19
+    }
+  ],
+  "weekly_skill_examples": [
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "rank": 2,
+      "period_stars": 2587,
+      "catalog_skills": 16,
+      "example": {
+        "path": "plugins/stitch-build/skills/react-components/SKILL.md",
+        "source": "https://github.com/google-labs-code/stitch-skills/blob/93bfff7ba3f654acc5c1ef227e62477b6926b260/plugins/stitch-build/skills/react-components/SKILL.md",
+        "commit": "93bfff7ba3f654acc5c1ef227e62477b6926b260"
+      }
+    },
+    {
+      "repo": "mvanhorn/last30days-skill",
+      "rank": 6,
+      "period_stars": 5043,
+      "catalog_skills": 1,
+      "example": {
+        "path": "skills/last30days/SKILL.md",
+        "source": "https://github.com/mvanhorn/last30days-skill/blob/2107c767942af0e3b15c387f6ef3509179c5e91d/skills/last30days/SKILL.md",
+        "commit": "2107c767942af0e3b15c387f6ef3509179c5e91d"
+      }
+    },
+    {
+      "repo": "tradermonty/claude-trading-skills",
+      "rank": 8,
+      "period_stars": 1279,
+      "catalog_skills": 94,
+      "example": {
+        "path": "examples/weekly-trade-strategy/.claude/skills/breadth-chart-analyst/SKILL.md",
+        "source": "https://github.com/tradermonty/claude-trading-skills/blob/4575d44819bd9420b2f9462c23e268c233d031c4/examples/weekly-trade-strategy/.claude/skills/breadth-chart-analyst/SKILL.md",
+        "commit": "4575d44819bd9420b2f9462c23e268c233d031c4"
+      }
+    },
+    {
+      "repo": "obsidianmd/obsidian-skills",
+      "rank": 13,
+      "period_stars": 1179,
+      "catalog_skills": 7,
+      "example": {
+        "path": "plugins/obsidian/skills/defuddle/SKILL.md",
+        "source": "https://github.com/obsidianmd/obsidian-skills/blob/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian/skills/defuddle/SKILL.md",
+        "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"
+      }
+    },
+    {
+      "repo": "kajisho5/ffmpeg-skill",
+      "rank": 15,
+      "period_stars": 3065,
+      "catalog_skills": 19,
+      "example": {
+        "path": ".claude/skills/build-artifacts/SKILL.md",
+        "source": "https://github.com/kajisho5/ffmpeg-skill/blob/dfcd4d4590b7b248d328961d2d8eebee237b06b7/.claude/skills/build-artifacts/SKILL.md",
+        "commit": "dfcd4d4590b7b248d328961d2d8eebee237b06b7"
+      }
+    }
+  ],
+  "scope": "Real repository Trending observations plus extracted SKILL.md inventory; not individual skill usage or installation rankings.",
+  "registry_search": "skills.sh search is queried separately on demand and exposes installs, not GitHub Trending rank."
+}

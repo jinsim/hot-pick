@@ -195,3 +195,6 @@ External half-hour scheduling is active on the existing Cloudflare Workers Free 
 
 
 A catalog miss is not the end of discovery. `catalog-route --file task.json --discover` searches bounded, caller-provided public `discovery_queries` only for missing operations, then keeps source selection and verified outcomes on the same local trace. See [the real miss investigation and application](docs/no-match-recovery.html) and [reproducible IPA feature comparison](examples/phoneme-features/README.html). General GitHub leads require source inspection and actual application; they are not presented as proven matches.
+
+
+Independent multi-domain checks now cover DST recurrence, GeoJSON boundaries and HTML sanitization. Reviewed rejections and guidance-only matches can continue with `catalog-discover --trace TRACE_ID --file task.json`; earlier decisions stay linked to the applied library. Fresh caches automatically use the verified public index. See [the independent-session protocol, failures and actual outputs](benchmarks/multi-domain/README.html). The caller agent performs interpretation, integration and checking; the CLI alone does not autonomously implement tasks. GitHub repository Trending and per-skill installation counts remain distinct.

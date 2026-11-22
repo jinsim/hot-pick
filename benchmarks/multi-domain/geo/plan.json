@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "task": "GeoJSON containment with holes, separate outer/hole boundaries and MultiPolygon; verify independent geometric expectations",
+  "workspace": ".",
+  "source": {
+    "repo": "rowanwins/point-in-polygon-hao",
+    "commit": "938b2be31d326c52c8f6cffbbb1c59bae4d609bc"
+  },
+  "steps": [
+    {
+      "name": "Generate and validate real CLI containment outputs",
+      "argv": [
+        "node",
+        "verify.mjs"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "All output comparisons passed",
+      "argv": [
+        "node",
+        "-e",
+        "const r=require('./results.json');if(r.total!==224||r.passed!==224||r.invalidInputChecks!==5)process.exit(1);console.log('224/224 expectations pass')"
+      ]
+    }
+  ],
+  "artifacts": [
+    "tool.mjs",
+    "verify.mjs",
+    "results.json",
+    "package-lock.json"
+  ]
+}

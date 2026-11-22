@@ -1,0 +1,5 @@
+calendar/wheels/
+calendar/deps/
+geo/fixture-*.json
+
+*/node_modules

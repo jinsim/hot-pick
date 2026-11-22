@@ -1,0 +1,573 @@
+{
+  "observed_at": "2026-11-29",
+  "kind": "internal_independent_agent_validation_not_customer_adoption",
+  "phases": {
+    "pilot": {
+      "sessions": 3,
+      "unassisted_success_claim": false,
+      "initial_gap": "Lexical candidates blocked needed discovery; separate library selection had no durable same-trace link; GitHub NOASSERTION incorrectly filtered inspected licensed tools."
+    },
+    "fresh": {
+      "sessions": 3,
+      "inherited_parent_chat": false,
+      "repository_hints": false,
+      "coordinator_recovery_coaching": false,
+      "initial_catalog_state": "All began before zero-configuration bootstrap correction, with empty unconfigured independent inventories. They recovered through public GitHub fallback. This does not prove they used the central index.",
+      "bootstrap_correction": "Separately tested against the verified live default index with no connection options: bootstrap-evidence.json; unit tests cover local inventory precedence and outage continuation."
+    }
+  },
+  "cases": [
+    {
+      "case": "calendar",
+      "source": {
+        "repo": "dateutil/dateutil",
+        "commit": "1ae807774053c071acc9e7d3d27778fba0a7773e"
+      },
+      "same_trace_used_recorded": true,
+      "rejections_preserved": 3,
+      "search_attempts": [
+        {
+          "at": "2026-11-29T02:18:53.583Z",
+          "queries": [
+            "recurrence timezone rrule"
+          ],
+          "metrics": {
+            "requests": 2,
+            "bytes": 685912,
+            "cache_hits": 0,
+            "revalidated": 0
+          }
+        },
+        {
+          "at": "2026-11-29T02:19:15.802Z",
+          "queries": [
+            "python recurrence dateutil"
+          ],
+          "metrics": {
+            "requests": 1,
+            "bytes": 34863,
+            "cache_hits": 1,
+            "revalidated": 0
+          }
+        },
+        {
+          "at": "2026-11-29T02:19:28.409Z",
+          "queries": [
+            "dateutil"
+          ],
+          "metrics": {
+            "requests": 0,
+            "bytes": 0,
+            "cache_hits": 2,
+            "revalidated": 0
+          }
+        }
+      ],
+      "original_execution": {
+        "status": "checks_passed",
+        "source": {
+          "repo": "dateutil/dateutil",
+          "commit": "1ae807774053c071acc9e7d3d27778fba0a7773e"
+        },
+        "plan_sha256": "8d925371c321be41a91d312dfcc784f5dd46135d80b26fb66e9fa4b847c833d5",
+        "started_at": "2026-11-29T02:20:51.765Z",
+        "finished_at": "2026-11-29T02:20:52.147Z",
+        "checks": [
+          {
+            "name": "Independent literal oracle and negative cases",
+            "exit_code": 0
+          }
+        ]
+      },
+      "coordinator_independent_replay": {
+        "status": "checks_passed",
+        "source": {
+          "repo": "dateutil/dateutil",
+          "commit": "1ae807774053c071acc9e7d3d27778fba0a7773e"
+        },
+        "plan_sha256": "8d925371c321be41a91d312dfcc784f5dd46135d80b26fb66e9fa4b847c833d5",
+        "started_at": "2026-11-29T02:23:33.857Z",
+        "finished_at": "2026-11-29T02:23:34.278Z",
+        "checks": [
+          {
+            "name": "Independent literal oracle and negative cases",
+            "exit_code": 0
+          }
+        ]
+      },
+      "published_files": [
+        {
+          "path": "calendar/calendar_tool.py",
+          "bytes": 1784,
+          "sha256": "b0f06fae5888d5190f93c63d0b450f5481df2f36959da20dfe7367d2e3d6101c"
+        },
+        {
+          "path": "calendar/verify.py",
+          "bytes": 2167,
+          "sha256": "9b7db5029ddc78c5f1620aab7bcccc3a64dc40b9068811eee763f5b0229c0d30"
+        },
+        {
+          "path": "calendar/expected.json",
+          "bytes": 688,
+          "sha256": "9a6177e4a73b1a5447450e20ce6dfdeee94d895fdeefa07ca9692897a752f298"
+        },
+        {
+          "path": "calendar/before.json",
+          "bytes": 635,
+          "sha256": "6012b0f3d7ac9008434ed2f35cbae868fa8e23a0f7912a1efb7b0f4643d9eb2a"
+        },
+        {
+          "path": "calendar/after.json",
+          "bytes": 562,
+          "sha256": "58fdf510325328a26f3c19d3a57dc5791cb2bb6c4874ffc2ab37e8aa4512797f"
+        },
+        {
+          "path": "calendar/verification.json",
+          "bytes": 520,
+          "sha256": "a0191efe1107bef0246f38a066bb59d4c0ae41eab124f839e502c10c784d79e8"
+        },
+        {
+          "path": "calendar/source-review.json",
+          "bytes": 1373,
+          "sha256": "fbd7362ecc5f05874df7238d7c86335b1fd34a7596d337a779134d6dcbe386f2"
+        },
+        {
+          "path": "calendar/plan.json",
+          "bytes": 961,
+          "sha256": "8d925371c321be41a91d312dfcc784f5dd46135d80b26fb66e9fa4b847c833d5"
+        }
+      ],
+      "executed_artifact_hashes": [
+        {
+          "path": "calendar/calendar_tool.py",
+          "bytes": 1784,
+          "sha256": "b0f06fae5888d5190f93c63d0b450f5481df2f36959da20dfe7367d2e3d6101c"
+        },
+        {
+          "path": "calendar/before.json",
+          "bytes": 635,
+          "sha256": "6012b0f3d7ac9008434ed2f35cbae868fa8e23a0f7912a1efb7b0f4643d9eb2a"
+        },
+        {
+          "path": "calendar/after.json",
+          "bytes": 562,
+          "sha256": "58fdf510325328a26f3c19d3a57dc5791cb2bb6c4874ffc2ab37e8aa4512797f"
+        },
+        {
+          "path": "calendar/expected.json",
+          "bytes": 688,
+          "sha256": "9a6177e4a73b1a5447450e20ce6dfdeee94d895fdeefa07ca9692897a752f298"
+        },
+        {
+          "path": "calendar/verification.json",
+          "bytes": 520,
+          "sha256": "a0191efe1107bef0246f38a066bb59d4c0ae41eab124f839e502c10c784d79e8"
+        },
+        {
+          "path": "calendar/source-review.json",
+          "bytes": 1373,
+          "sha256": "fbd7362ecc5f05874df7238d7c86335b1fd34a7596d337a779134d6dcbe386f2"
+        }
+      ],
+      "trending_for_selected_source": "No observed Trending membership; task fit was inspected instead of fabricating momentum.",
+      "verification": {
+        "status": "passed",
+        "checks": [
+          "Exact independent literal local and UTC oracle: 4 before / 3 after",
+          "All occurrences Sunday at local 09:00",
+          "UTC gaps 167h at spring-forward, then 168h",
+          "Oracle rejects fixed-UTC and ignored-exclusion mutations",
+          "Malformed local exclusion dates rejected",
+          "Repeated exclusion idempotent"
+        ],
+        "independent_oracle": "Literal expected values authored before execution; EST UTC-5 on March 1, EDT UTC-4 from March 8; no library used for expected values"
+      },
+      "license": "BSD-3-Clause (entire source; post-2017 additionally Apache-2.0)",
+      "limitations": [
+        "Independent cache began with empty_catalog; no shared/default catalog connection used.",
+        "First public AND-style query found ICS serializer / heavy runtime / unknown license leads.",
+        "Second query python recurrence dateutil omitted established dateutil repository; third focused dateutil query resolved coverage.",
+        "No observed Trending rank for selected project; recent search metadata does not prove trending momentum."
+      ],
+      "dependency_pins": {
+        "six_wheel_sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+        "New_York_tzif_sha256": "e9ed07d7bee0c76a9d442d091ef1f01668fee7c4f26014c0a868b19fe6c18a95",
+        "python": "3.11.6 (v3.11.6:8b6ee5ba3b, Oct  2 2023, 11:18:21) [Clang 13.0.0 (clang-1300.0.29.30)]"
+      }
+    },
+    {
+      "case": "geo",
+      "source": {
+        "repo": "rowanwins/point-in-polygon-hao",
+        "commit": "938b2be31d326c52c8f6cffbbb1c59bae4d609bc"
+      },
+      "same_trace_used_recorded": true,
+      "rejections_preserved": 3,
+      "search_attempts": [
+        {
+          "at": "2026-11-29T02:19:10.312Z",
+          "queries": [
+            "geojson point in polygon holes multipolygon"
+          ],
+          "metrics": {
+            "requests": 2,
+            "bytes": 586674,
+            "cache_hits": 0,
+            "revalidated": 0
+          }
+        },
+        {
+          "at": "2026-11-29T02:19:18.362Z",
+          "queries": [
+            "point in polygon geojson"
+          ],
+          "metrics": {
+            "requests": 1,
+            "bytes": 118009,
+            "cache_hits": 1,
+            "revalidated": 0
+          }
+        },
+        {
+          "at": "2026-11-29T02:19:43.852Z",
+          "queries": [
+            "point-in-polygon-hao"
+          ],
+          "metrics": {
+            "requests": 1,
+            "bytes": 5896,
+            "cache_hits": 1,
+            "revalidated": 0
+          }
+        }
+      ],
+      "original_execution": {
+        "status": "checks_passed",
+        "source": {
+          "repo": "rowanwins/point-in-polygon-hao",
+          "commit": "938b2be31d326c52c8f6cffbbb1c59bae4d609bc"
+        },
+        "plan_sha256": "6e0e3f946abe9df2abc210eb5bfd9f9e53d829dc770516dca9e55712600cc69c",
+        "started_at": "2026-11-29T02:21:06.429Z",
+        "finished_at": "2026-11-29T02:21:07.340Z",
+        "checks": [
+          {
+            "name": "All output comparisons passed",
+            "exit_code": 0
+          }
+        ]
+      },
+      "coordinator_independent_replay": {
+        "status": "checks_passed",
+        "source": {
+          "repo": "rowanwins/point-in-polygon-hao",
+          "commit": "938b2be31d326c52c8f6cffbbb1c59bae4d609bc"
+        },
+        "plan_sha256": "6e0e3f946abe9df2abc210eb5bfd9f9e53d829dc770516dca9e55712600cc69c",
+        "started_at": "2026-11-29T02:23:34.402Z",
+        "finished_at": "2026-11-29T02:23:35.364Z",
+        "checks": [
+          {
+            "name": "All output comparisons passed",
+            "exit_code": 0
+          }
+        ]
+      },
+      "published_files": [
+        {
+          "path": "geo/tool.mjs",
+          "bytes": 2310,
+          "sha256": "df1233599bee6a871cf3bfd6d9677fc1693090a9d3be4895629458b10ba6a3e7"
+        },
+        {
+          "path": "geo/verify.mjs",
+          "bytes": 2902,
+          "sha256": "3439f01ef856724bd1155e5b9651068706ed9afaaa54202e00d253cb5255560e"
+        },
+        {
+          "path": "geo/results.json",
+          "bytes": 63708,
+          "sha256": "526cc14b3b6c260a4605a383233b3113539a3daa7ab467e58bb4a086267f163a"
+        },
+        {
+          "path": "geo/package.json",
+          "bytes": 99,
+          "sha256": "d4c147a754c77774678dc547d1df7971a1c54808e0e2540d965ed18fdf793f45"
+        },
+        {
+          "path": "geo/package-lock.json",
+          "bytes": 486,
+          "sha256": "cd3a399bc2bb6361263b3f7a6bfb45de6d3b85a227b0d2051a88193450f2c970"
+        },
+        {
+          "path": "geo/plan.json",
+          "bytes": 847,
+          "sha256": "6e0e3f946abe9df2abc210eb5bfd9f9e53d829dc770516dca9e55712600cc69c"
+        }
+      ],
+      "executed_artifact_hashes": [
+        {
+          "path": "geo/tool.mjs",
+          "bytes": 2310,
+          "sha256": "df1233599bee6a871cf3bfd6d9677fc1693090a9d3be4895629458b10ba6a3e7"
+        },
+        {
+          "path": "geo/verify.mjs",
+          "bytes": 2902,
+          "sha256": "3439f01ef856724bd1155e5b9651068706ed9afaaa54202e00d253cb5255560e"
+        },
+        {
+          "path": "geo/results.json",
+          "bytes": 63708,
+          "sha256": "526cc14b3b6c260a4605a383233b3113539a3daa7ab467e58bb4a086267f163a"
+        },
+        {
+          "path": "geo/package-lock.json",
+          "bytes": 486,
+          "sha256": "cd3a399bc2bb6361263b3f7a6bfb45de6d3b85a227b0d2051a88193450f2c970"
+        }
+      ],
+      "trending_for_selected_source": "No observed Trending membership; task fit was inspected instead of fabricating momentum.",
+      "verification": {
+        "comparisons": 224,
+        "passed": 224,
+        "invalid_input_checks": 5,
+        "feature_check": true,
+        "missing_cli_argument_exit": 1,
+        "results": "results.json"
+      },
+      "license": {
+        "license": "MIT",
+        "evidence": "https://github.com/rowanwins/point-in-polygon-hao/blob/938b2be31d326c52c8f6cffbbb1c59bae4d609bc/LICENSE",
+        "obligation": "Retain copyright and license text; source checkout preserves LICENSE"
+      },
+      "limitations": [
+        "Planar coordinate interpretation; no geodesic or antimeridian handling",
+        "Valid closed GeoJSON polygon topology required; wrapper does not validate self intersections or hole placement",
+        "No evidence of current Trending rank; 147 observed stars are cumulative, not momentum"
+      ],
+      "dependency_pins": {
+        "robust-predicates": "3.0.2",
+        "license": "Unlicense",
+        "review": "package, license, index exports and esm imports inspected; numeric geometry code, local imports only; no runtime dependencies; installation hooks disabled. Integrity pinned in package-lock.json."
+      }
+    },
+    {
+      "case": "sanitize",
+      "source": {
+        "repo": "cure53/DOMPurify",
+        "commit": "f8bd12e111f5e6a87b32531c3a9db8aa27803c82"
+      },
+      "same_trace_used_recorded": true,
+      "rejections_preserved": 8,
+      "search_attempts": [
+        {
+          "at": "2026-11-29T02:19:01.927Z",
+          "queries": [
+            "sanitize-html"
+          ],
+          "metrics": {
+            "requests": 2,
+            "bytes": 693312,
+            "cache_hits": 0,
+            "revalidated": 0
+          }
+        },
+        {
+          "at": "2026-11-29T02:19:17.263Z",
+          "queries": [
+            "html sanitizer language:JavaScript"
+          ],
+          "metrics": {
+            "requests": 0,
+            "bytes": 0,
+            "cache_hits": 2,
+            "revalidated": 0
+          }
+        },
+        {
+          "at": "2026-11-29T02:21:41.331Z",
+          "queries": [
+            "DOMPurify"
+          ],
+          "metrics": {
+            "requests": 1,
+            "bytes": 112961,
+            "cache_hits": 1,
+            "revalidated": 0
+          }
+        }
+      ],
+      "original_execution": {
+        "status": "checks_passed",
+        "source": {
+          "repo": "cure53/DOMPurify",
+          "commit": "f8bd12e111f5e6a87b32531c3a9db8aa27803c82"
+        },
+        "plan_sha256": "d31fcecf39c970bd4b557008b3bac1278487a9cb47bb79a3b992d737b5f23501",
+        "started_at": "2026-11-29T02:21:17.013Z",
+        "finished_at": "2026-11-29T02:21:19.548Z",
+        "checks": [
+          {
+            "name": "Exact expected HTML, DOM allowlist, URL protocol, idempotence and invalid types",
+            "exit_code": 0
+          }
+        ]
+      },
+      "coordinator_independent_replay": {
+        "status": "checks_passed",
+        "source": {
+          "repo": "cure53/DOMPurify",
+          "commit": "f8bd12e111f5e6a87b32531c3a9db8aa27803c82"
+        },
+        "plan_sha256": "d31fcecf39c970bd4b557008b3bac1278487a9cb47bb79a3b992d737b5f23501",
+        "started_at": "2026-11-29T02:23:35.483Z",
+        "finished_at": "2026-11-29T02:23:36.240Z",
+        "checks": [
+          {
+            "name": "Exact expected HTML, DOM allowlist, URL protocol, idempotence and invalid types",
+            "exit_code": 0
+          }
+        ]
+      },
+      "published_files": [
+        {
+          "path": "sanitize/sanitize.cjs",
+          "bytes": 1595,
+          "sha256": "86e27de0dbbe1470f7126e0e5b94cf3ba13cce41ddfa5b8da696bcc40c70b5ee"
+        },
+        {
+          "path": "sanitize/verify.cjs",
+          "bytes": 3492,
+          "sha256": "e7c16ab2a08ca598cff3704a96d4562ec8f7f91633903ca0d10f49c70de88bfc"
+        },
+        {
+          "path": "sanitize/results.json",
+          "bytes": 4583,
+          "sha256": "5a92a3eda839b589f6f060625142d65a81207b634fa216f4a987e62d24b3d2c6"
+        },
+        {
+          "path": "sanitize/package.json",
+          "bytes": 105,
+          "sha256": "b74eeae9b1a74584ffad70a282fd7c558e538892ff5c82a12fd411626d342803"
+        },
+        {
+          "path": "sanitize/package-lock.json",
+          "bytes": 12423,
+          "sha256": "99f229a697c1fa65ec02220245850f14463026d38fd42f94cce71f7ccbc6b152"
+        },
+        {
+          "path": "sanitize/review.json",
+          "bytes": 1176,
+          "sha256": "3b7f541d6b3bf9a868d1b3aa1152008aed2111d43637d362194c41712666922a"
+        },
+        {
+          "path": "sanitize/plan.json",
+          "bytes": 661,
+          "sha256": "a9ccc069731a37487a8da7cfe925968fabf4b190cb80ad37afb85eebe253ea5f"
+        }
+      ],
+      "executed_artifact_hashes": [
+        {
+          "path": "sanitize/sanitize.cjs",
+          "bytes": 1595,
+          "sha256": "86e27de0dbbe1470f7126e0e5b94cf3ba13cce41ddfa5b8da696bcc40c70b5ee"
+        },
+        {
+          "path": "sanitize/verify.cjs",
+          "bytes": 3492,
+          "sha256": "e7c16ab2a08ca598cff3704a96d4562ec8f7f91633903ca0d10f49c70de88bfc"
+        },
+        {
+          "path": "sanitize/results.json",
+          "bytes": 4583,
+          "sha256": "5a92a3eda839b589f6f060625142d65a81207b634fa216f4a987e62d24b3d2c6"
+        },
+        {
+          "path": "sanitize/package-lock.json",
+          "bytes": 12423,
+          "sha256": "99f229a697c1fa65ec02220245850f14463026d38fd42f94cce71f7ccbc6b152"
+        },
+        {
+          "path": "sanitize/review.json",
+          "bytes": 1176,
+          "sha256": "3b7f541d6b3bf9a868d1b3aa1152008aed2111d43637d362194c41712666922a"
+        }
+      ],
+      "trending_for_selected_source": "No observed Trending membership; task fit was inspected instead of fabricating momentum.",
+      "verification": {
+        "runtime": "v24.15.0",
+        "total": 17,
+        "passed": 17,
+        "invalid_types_rejected": 6
+      },
+      "license": "DOMPurify Apache-2.0 option; jsdom MIT",
+      "limitations": [
+        "Structural jsdom fixture checks, not a universal browser XSS proof",
+        "Node 23 was incompatible with jsdom 31; official checksum-verified Node 24.15.0 was acquired locally",
+        "Portable reproduction plan uses node from PATH; original machine-specific plan hash is preserved only as execution evidence."
+      ],
+      "dependency_pins": {
+        "jsdom": "31.0.1",
+        "node": "24.15.0"
+      }
+    }
+  ],
+  "tests": {
+    "command": "npm test",
+    "passed": 104,
+    "failed": 0
+  },
+  "limits": [
+    "A finite functional validation, not universal task success or comparative quality/time/token evidence.",
+    "The calling agent supplies all semantic judgment and application code; no internal LLM.",
+    "No optional public feedback was published and no owner/internal test was counted as external adoption."
+  ],
+  "exported_portable_plan_replay": [
+    {
+      "case": "calendar",
+      "status": "checks_passed",
+      "source": {
+        "repo": "dateutil/dateutil",
+        "commit": "1ae807774053c071acc9e7d3d27778fba0a7773e"
+      },
+      "plan_sha256": "8d925371c321be41a91d312dfcc784f5dd46135d80b26fb66e9fa4b847c833d5",
+      "started_at": "2026-11-29T02:26:36.808Z",
+      "finished_at": "2026-11-29T02:26:37.188Z",
+      "check_exit_codes": [
+        0
+      ],
+      "dependency_cache_reused": true
+    },
+    {
+      "case": "geo",
+      "status": "checks_passed",
+      "source": {
+        "repo": "rowanwins/point-in-polygon-hao",
+        "commit": "938b2be31d326c52c8f6cffbbb1c59bae4d609bc"
+      },
+      "plan_sha256": "6e0e3f946abe9df2abc210eb5bfd9f9e53d829dc770516dca9e55712600cc69c",
+      "started_at": "2026-11-29T02:26:38.124Z",
+      "finished_at": "2026-11-29T02:26:39.043Z",
+      "check_exit_codes": [
+        0
+      ],
+      "dependency_cache_reused": true
+    },
+    {
+      "case": "sanitize",
+      "status": "checks_passed",
+      "source": {
+        "repo": "cure53/DOMPurify",
+        "commit": "f8bd12e111f5e6a87b32531c3a9db8aa27803c82"
+      },
+      "plan_sha256": "a9ccc069731a37487a8da7cfe925968fabf4b190cb80ad37afb85eebe253ea5f",
+      "started_at": "2026-11-29T02:26:50.026Z",
+      "finished_at": "2026-11-29T02:26:50.611Z",
+      "check_exit_codes": [
+        0
+      ],
+      "dependency_cache_reused": true
+    }
+  ]
+}

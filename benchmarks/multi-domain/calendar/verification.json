@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checks": [
+    "Exact independent literal local and UTC oracle: 4 before / 3 after",
+    "All occurrences Sunday at local 09:00",
+    "UTC gaps 167h at spring-forward, then 168h",
+    "Oracle rejects fixed-UTC and ignored-exclusion mutations",
+    "Malformed local exclusion dates rejected",
+    "Repeated exclusion idempotent"
+  ],
+  "independent_oracle": "Literal expected values authored before execution; EST UTC-5 on March 1, EDT UTC-4 from March 8; no library used for expected values"
+}

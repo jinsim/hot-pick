@@ -1,0 +1,16 @@
+{
+  "cold": {
+    "catalog_origin": "https://jinsim-hot-pick.web.app/index.json",
+    "catalog_updated_at": "2026-11-29T02:01:12.502Z",
+    "status": "candidates_only",
+    "requests": 1,
+    "elapsed_ms": 703.336708
+  },
+  "warm": {
+    "catalog_origin": "https://jinsim-hot-pick.web.app/index.json",
+    "catalog_updated_at": "2026-11-29T02:01:12.502Z",
+    "status": "candidates_only",
+    "requests": 0,
+    "elapsed_ms": 198.20974999999999
+  }
+}

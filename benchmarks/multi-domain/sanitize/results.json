@@ -1,0 +1,145 @@
+{
+  "test_kind": "publicly reproducible internal validation",
+  "runtime": "v24.15.0",
+  "total": 17,
+  "passed": 17,
+  "invalid_types_rejected": 6,
+  "results": [
+    {
+      "name": "normal-document",
+      "input": "<p>안녕하세요 <strong>굵게</strong> <em>기울임</em> <a href=\"https://example.com/a?q=1&amp;b=2\">링크</a></p><p><b>B</b> <i>I</i></p>",
+      "expected": "<p>안녕하세요 <strong>굵게</strong> <em>기울임</em> <a href=\"https://example.com/a?q=1&amp;b=2\">링크</a></p><p><b>B</b> <i>I</i></p>",
+      "output": "<p>안녕하세요 <strong>굵게</strong> <em>기울임</em> <a href=\"https://example.com/a?q=1&amp;b=2\">링크</a></p><p><b>B</b> <i>I</i></p>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "script",
+      "input": "<p>safe<script>alert(1)</script>end</p>",
+      "expected": "<p>safeend</p>",
+      "output": "<p>safeend</p>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "events",
+      "input": "<p onclick=\"alert(1)\"><b onmouseover=\"alert(2)\">ok</b></p>",
+      "expected": "<p><b>ok</b></p>",
+      "output": "<p><b>ok</b></p>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "javascript-url",
+      "input": "<a href=\"javascript:alert(1)\">click</a>",
+      "expected": "<a>click</a>",
+      "output": "<a>click</a>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "encoded-javascript",
+      "input": "<a href=\"jav&#x61;script:alert(1)\">x</a>",
+      "expected": "<a>x</a>",
+      "output": "<a>x</a>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "control-javascript",
+      "input": "<a href=\"java&#9;script:alert(1)\">x</a>",
+      "expected": "<a>x</a>",
+      "output": "<a>x</a>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "svg-onload",
+      "input": "<svg onload=\"alert(1)\"><g/><script>alert(2)</script></svg><p>ok</p>",
+      "expected": "<p>ok</p>",
+      "output": "<p>ok</p>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "svg-xlink",
+      "input": "<svg><a xlink:href=\"javascript:alert(1)\"><text>x</text></a></svg><b>ok</b>",
+      "expected": "<b>ok</b>",
+      "output": "<b>ok</b>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "svg-foreignobject",
+      "input": "<svg><foreignObject><p onclick=\"alert(1)\">bad</p></foreignObject></svg><p>safe</p>",
+      "expected": "<p>safe</p>",
+      "output": "<p>safe</p>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "data-url",
+      "input": "<a href=\"data:text/html,<script>alert(1)</script>\">x</a>",
+      "expected": "<a>x</a>",
+      "output": "<a>x</a>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "other-protocols",
+      "input": "<a href=\"http://example.com\">a</a><a href=\"//example.com\">b</a><a href=\"/local\">c</a><a href=\"mailto:a@example.com\">d</a>",
+      "expected": "<a>a</a><a>b</a><a>c</a><a>d</a>",
+      "output": "<a>a</a><a>b</a><a>c</a><a>d</a>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "extra-attrs",
+      "input": "<p id=\"x\" style=\"background:url(javascript:alert(1))\" data-x=\"x\" aria-label=\"x\">ok<img src=x onerror=alert(1)></p>",
+      "expected": "<p>ok</p>",
+      "output": "<p>ok</p>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "uppercase-https",
+      "input": "<A HREF=\"HTTPS://example.com\" target=\"_blank\">ok</A>",
+      "expected": "<a href=\"HTTPS://example.com\">ok</a>",
+      "output": "<a href=\"HTTPS://example.com\">ok</a>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "malformed-nesting",
+      "input": "<p><b>bold<i>italic</b>tail</i></p>",
+      "expected": "<p><b>bold<i>italic</i></b><i>tail</i></p>",
+      "output": "<p><b>bold<i>italic</i></b><i>tail</i></p>",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "namespace-confusion",
+      "input": "<math><mtext><table><mglyph><style><!--</style><img title=\"--><img src=1 onerror=alert(1)>\">",
+      "expected": "",
+      "output": "",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "expected": "",
+      "output": "",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "escaped-text",
+      "input": "<p>&lt;script&gt; is text &amp; safe</p>",
+      "expected": "<p>&lt;script&gt; is text &amp; safe</p>",
+      "output": "<p>&lt;script&gt; is text &amp; safe</p>",
+      "passed": true,
+      "errors": []
+    }
+  ]
+}

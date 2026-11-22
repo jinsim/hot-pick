@@ -1,0 +1,3146 @@
+{
+  "schema": 1,
+  "total": 224,
+  "passed": 224,
+  "invalidInputChecks": 5,
+  "cliMissingInputExit": 1,
+  "featureCheck": true,
+  "results": [
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": false,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "Polygon",
+      "reverse": true,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": false,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "include",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "include",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outside",
+      "coordinates": [
+        -1,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "inside",
+      "coordinates": [
+        1,
+        1
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole",
+      "coordinates": [
+        5,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outer-edge",
+      "coordinates": [
+        0,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "outer-vertex",
+      "coordinates": [
+        0,
+        0
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole-edge",
+      "coordinates": [
+        3,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "hole-vertex",
+      "coordinates": [
+        3,
+        3
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-outer-in",
+      "coordinates": [
+        1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-outer-out",
+      "coordinates": [
+        -1e-10,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-hole-in",
+      "coordinates": [
+        3.0000000001,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "near-hole-out",
+      "coordinates": [
+        2.9999999999,
+        5
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "second-inside",
+      "coordinates": [
+        22,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "second-boundary",
+      "coordinates": [
+        20,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "geometry": "MultiPolygon",
+      "reverse": true,
+      "id": "between-polygons",
+      "coordinates": [
+        15,
+        2
+      ],
+      "outerBoundary": "exclude",
+      "holeBoundary": "exclude",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  ]
+}

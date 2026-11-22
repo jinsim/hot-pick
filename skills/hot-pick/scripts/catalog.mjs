@@ -209,7 +209,14 @@ export class Catalog {
   async discoverMissing(result, task, options={}) {
     const started=performance.now();
     // Only caller-authored public queries leave the machine; never derive one from private intent.
-    const pending=result.operations.map((op,i)=>({op,queries:task.operations[i].discovery_queries})).filter(x=>!x.op.candidates.length);
+    const rejected=new Set((result.host_reported_outcome?.decisions||[]).filter(d=>d.status==='rejected').map(d=>d.id));
+    const pending=result.operations.map((op,i)=>{
+      const reason=task.operations[i].discovery_reason;
+      if(reason!==undefined&&(typeof reason!=='string'||!reason.trim()||reason.length>1000))throw Error('discovery_reason must be a concise nonempty caller explanation');
+      const allRejected=op.candidates.length>0&&op.candidates.every(c=>rejected.has(c.id));
+      return {op,queries:task.operations[i].discovery_queries,reason:reason||(!op.candidates.length?'catalog_miss':allRejected?'all_catalog_candidates_rejected':null)};
+    }).filter(x=>x.reason);
+    if(options.resume&&!pending.length)throw Error('Review and reject unsuitable candidates, or provide discovery_reason for additional implementation discovery');
     for(const {queries} of pending) if(queries!==undefined&&(!Array.isArray(queries)||queries.length>2||queries.some(q=>typeof q!=='string'||!q.trim()||q.length>200)))throw Error('discovery_queries needs at most two public strings of 1–200 characters');
     const unique=[...new Set(pending.flatMap(x=>x.queries||[]))];
     if(unique.length>4)throw Error('At most four distinct fallback queries per task; split a larger request');
@@ -217,18 +224,32 @@ export class Catalog {
       try{return [query,{query,...await this.client.discover(query,{since:options.since||'weekly',limit:3})}];}
       catch(error){return [query,{query,error:error.code||'discovery_failed'}];}
     })));
-    for(const {op,queries} of pending){
+    for(const {op,queries,reason} of pending){
       const searches=(queries||[]).map(q=>outcomes.get(q));
-      const candidates=[...new Map(searches.flatMap(s=>s.candidates||[]).filter(c=>c.license&&c.license!=='NOASSERTION'&&!(op.filters?.exclude_repos||[]).includes(c.repo.toLowerCase())).map(c=>[c.repo,{id:c.repo,...c}])).values()].slice(0,3);
-      op.discovery={status:!queries?.length?'needs_public_queries':candidates.length?'inspection_required':'no_candidates',candidates,searches:searches.map(({candidates,...rest})=>rest),catalog_filters_relaxed:false,notice:'General GitHub candidates are unverified leads, not catalog matches. Inspect pinned source, language support, constraints and license; apply and verify before recording use.'};
+      const candidates=[...new Map(searches.flatMap(s=>s.candidates||[]).filter(c=>!(op.filters?.exclude_repos||[]).includes(c.repo.toLowerCase())).map(c=>[c.repo,{id:c.repo,...c,...(!c.license||c.license==='NOASSERTION'?{license_review_required:true}:{})}])).values()].slice(0,3);
+      op.discovery={reason,status:!queries?.length?'needs_public_queries':candidates.length?'inspection_required':'no_candidates',candidates,searches:searches.map(({candidates,...rest})=>rest),catalog_filters_relaxed:false,notice:'General GitHub candidates are unverified leads, not catalog matches. Inspect pinned source, language support, constraints and license; apply and verify before recording use.'};
     }
-    result.coverage={catalog_matched:result.operations.filter(o=>o.candidates.length).length,discovery_leads:pending.filter(x=>x.op.discovery.candidates.length).length,unresolved:pending.filter(x=>!x.op.discovery.candidates.length).length};
-    if(result.status==='no_matches'||result.status==='empty_catalog')if(result.coverage.discovery_leads)result.status='discovery_candidates_only';
-    result.discovery_metrics={...this.client.stats};result.requests=this.client.stats.requests;
+    result.coverage={catalog_matched:result.operations.filter(o=>o.candidates.some(c=>!rejected.has(c.id))).length,discovery_leads:result.operations.filter(o=>o.discovery?.candidates.length).length,unresolved:result.operations.filter(o=>!o.candidates.some(c=>!rejected.has(c.id))&&!o.discovery?.candidates.length).length};
+    if(!result.coverage.catalog_matched&&result.coverage.discovery_leads)result.status='discovery_candidates_only';
+    result.discovery_metrics={...this.client.stats};result.requests=(options.resume?result.requests:0)+this.client.stats.requests;
+    result.discovery_attempts=[...(result.discovery_attempts||[]),{at:new Date().toISOString(),queries:unique,metrics:{...this.client.stats}}].slice(-16);
     result.elapsed_ms+=performance.now()-started;result.warnings=this.client.warnings;
     const file=path.join(this.root,'traces',result.trace_id+'.json');
-    const trace=await load(file,null);await save(file,{...trace,...result});
+    const trace=await load(file,null);
+    const discoveryEvidence={...trace?.discovery_evidence};
+    for(const {op} of pending)for(const candidate of op.discovery.candidates)discoveryEvidence[candidate.id]=candidate;
+    await save(file,{...trace,...result,discovery_evidence:discoveryEvidence});
     return result;
+  }
+  async resumeDiscovery(id, task, options={}) {
+    if(!traceID.test(id||''))throw Error('Provide --trace TRACE_ID');
+    const saved=await load(path.join(this.root,'traces',id+'.json'),null);
+    if(!saved)throw Error('Catalog trace not found');
+    if(saved.status==='direct_work')throw Error('Direct work has no discovery scope; route a new task');
+    const scope=op=>({intent:op.intent,keywords:op.keywords,constraints:op.constraints||[],required_keywords:words((op.required_keywords||op.filters?.required_keywords||[]).join(' ')),exclude_repos:(op.exclude_repos||op.filters?.exclude_repos||[]).map(r=>r.toLowerCase()),min_coverage:op.min_coverage??op.filters?.min_coverage??0,max_per_repo:op.max_per_repo??op.filters?.max_per_repo??3});
+    if(!Array.isArray(task?.operations)||task.operations.length!==saved.operations.length||task.operations.some((op,i)=>!saved.operations[i].keywords||JSON.stringify(scope(op))!==JSON.stringify(scope(saved.operations[i]))))throw Error('Resume must preserve original intent, keywords, constraints and filters; only discovery queries/reasons may change');
+    const {evidence,discovery_evidence,...result}=saved;
+    return this.discoverMissing(result,task,{...options,resume:true});
   }
   async detail(trace, ...ids) {
     if (!traceID.test(trace || '') || !ids.length || ids.some(id => !id)) {
@@ -265,12 +286,16 @@ export class Catalog {
     const event=await load(file,null);
     if(!traceID.test(event?.trace_id||'')) throw Error('Invalid trace_id');
     const p=path.join(this.root,'traces',event.trace_id+'.json'),trace=await load(p,null);
-    const ids=new Set(trace?.operations.flatMap(o=>[...o.candidates,...(o.discovery?.candidates||[])].map(c=>c.id)) || []);
-    const discovered=new Set(trace?.operations.flatMap(o=>(o.discovery?.candidates||[]).map(c=>c.id))||[]);
+    const ids=new Set([...(trace?.operations.flatMap(o=>[...o.candidates,...(o.discovery?.candidates||[])].map(c=>c.id)) || []),...Object.keys(trace?.discovery_evidence||{})]);
+    const discoveryCards=new Map([...(trace?.operations.flatMap(o=>o.discovery?.candidates||[])||[]),...Object.values(trace?.discovery_evidence||{})].map(c=>[c.id,c]));
+    const discovered=new Set([...(trace?.operations.flatMap(o=>(o.discovery?.candidates||[]).map(c=>c.id))||[]),...Object.keys(trace?.discovery_evidence||{})]);
     if(!Array.isArray(event.decisions)||!event.decisions.length) throw Error('Decisions required');
     for(const d of event.decisions) if(!ids.has(d.id)||!['used','rejected'].includes(d.status)||typeof d.reason!=='string'||(d.status==='used'&&(!d.artifacts?.length||!d.checks?.length))) throw Error('Each decision needs candidate id, status, reason; used needs artifacts and checks');
     for(const d of event.decisions)if(d.status==='used'&&discovered.has(d.id)&&(!/^[a-f0-9]{40}$/.test(d.source?.commit||'')||d.source?.repo!==d.id))throw Error('Used discovery candidates require inspected source.repo and full source.commit pin');
-    trace.host_reported_outcome=event;await save(p,trace);return {trace_id:event.trace_id,recorded:true,trust:'Host-reported outcome; not independently executed by this command'};
+    for(const d of event.decisions)if(d.status==='used'&&discoveryCards.get(d.id)?.license_review_required&&(!d.license_review||typeof d.license_review.license!=='string'||!d.license_review.license.trim()||['NOASSERTION','UNKNOWN'].includes(d.license_review.license)||typeof d.license_review.evidence!=='string'||!d.license_review.evidence.startsWith(`https://github.com/${d.id}/blob/${d.source.commit}/`)))throw Error('Unclassified GitHub license requires a caller license_review with license and pinned source evidence URL');
+    const decisions=new Map((trace.host_reported_outcome?.decisions||[]).map(d=>[d.id,d]));
+    for(const d of event.decisions)decisions.set(d.id,d);
+    trace.host_reported_outcome={...event,recorded_at:new Date().toISOString(),decisions:[...decisions.values()]};await save(p,trace);return {trace_id:event.trace_id,recorded:true,trust:'Host-reported outcome; not independently executed by this command'};
   }
 }
 export async function catalogCommand(command,args,opts) {
@@ -288,6 +313,7 @@ export async function catalogCommand(command,args,opts) {
     return {catalog_url:url,configured:true,note:'Configuration saved locally. Reachability is checked on the first lookup.'};
   }
   if(command==='catalog-detail') return c.detail(opts.trace,...args);
+  if(command==='catalog-discover')return c.resumeDiscovery(opts.trace,await load(opts.file,null),opts);
   if(command==='catalog-route') {
     const task=await load(opts.file,null),decision=directDecision(task);
     if(decision){
@@ -295,15 +321,28 @@ export async function catalogCommand(command,args,opts) {
       const result={schema:1,trace_id:crypto.randomUUID(),created_at:new Date().toISOString(),status:'direct_work',catalog_origin:null,decision,operations:task.operations.map(op=>({intent:op.intent,constraints:op.constraints||[],candidates:[]})),requests:0,warnings:[]};
       await save(path.join(c.root,'traces',result.trace_id+'.json'),{...result,evidence:{}});return result;
     }
-    const remote=opts['catalog-url']||process.env.HOT_PICK_CATALOG_URL||(await load(path.join(c.root,'connection.json'),{})).url;
+    const configured=opts['catalog-url']||process.env.HOT_PICK_CATALOG_URL||(await load(path.join(c.root,'connection.json'),{})).url;
+    // Verified public deployment is the zero-configuration bootstrap for a new reader.
+    // An existing operator/local inventory remains local unless explicitly connected.
+    const local=configured?null:await load(path.join(c.root,'routing.json'),null)||await c.state();
+    const remote=configured||(Object.keys(local.cards).length?null:'https://jinsim-hot-pick.web.app/index.json');
     if(!remote){const result=await c.route(task,null,null,opts.details);return opts.discover?c.discoverMissing(result,task,opts):result;}
     const url=catalogURL(remote);
     // Dedicated client never forwards GitHub credentials to a catalog endpoint.
     const client=new OSS({...opts,github:'https://catalog.invalid'});
     const originalFetch=client.fetch;
     client.fetch=(url,init)=>{const headers={...init.headers};delete headers.Authorization;return originalFetch(url,{...init,headers});};
-    const raw=await client.cached(url,{stale:true,max:32*1024*1024});
-    const snapshot=raw.format==='hot-pick-index-v1'?validateIndex(raw):publicSnapshot(raw);
+    let snapshot;
+    try{const raw=await client.cached(url,{stale:true,max:32*1024*1024});snapshot=raw.format==='hot-pick-index-v1'?validateIndex(raw):publicSnapshot(raw);}
+    catch(error){
+      if(!opts.discover)throw error;
+      client.warn('catalog_unavailable:'+(error.code||'invalid_or_unavailable'));
+      c.client.stats=client.stats;c.client.warnings=client.warnings;
+      const result=await c.route(task,{cards:{},trends:{}},url);
+      result.status='catalog_unavailable';
+      for(const op of result.operations)op.diagnostic.reason='catalog_unavailable';
+      return c.discoverMissing(result,task,opts);
+    }
     c.client.stats=client.stats;c.client.warnings=client.warnings;
     const result=await c.route(task,snapshot,url,false);
     if(opts.details){for(const op of result.operations)op.candidates=await Promise.all(op.candidates.map(async candidate=>({...candidate,...(await c.detail(result.trace_id,candidate.id)).candidate})));result.requests=c.client.stats.requests;result.warnings=c.client.warnings;}

@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "repository_url": "https://github.com/dateutil/dateutil",
+      "application_reason": "Enumerates weekly calendar occurrences with rrule(WEEKLY).",
+      "wheel_sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+      "license": "BSD-3-Clause (also Apache-2.0 for applicable contributions)",
+      "inspected_repository_commit": "261e2913961865300032cf30df1d59f4f0ff6f1a"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "repository_url": "https://github.com/benjaminp/six",
+      "application_reason": "Compatibility helpers imported by python-dateutil.",
+      "wheel_sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "license": "MIT"
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.1",
+      "repository_url": "https://github.com/python/tzdata",
+      "application_reason": "Supplies bundled IANA time zone transition data for zoneinfo.",
+      "wheel_sha256": "4b1d2be7ac37ceafd7327b961aa3a54e467efbdb563a23655fbfe0d39cfc42a9",
+      "license": "Apache-2.0 with IANA public domain data"
+    }
+  ]
+}

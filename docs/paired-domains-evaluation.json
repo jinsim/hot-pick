@@ -1,0 +1,2734 @@
+{
+  "protocol": {
+    "created_at": "2026-11-29T03:20:34.396690+00:00",
+    "configuration": {
+      "model": "gpt-6.2-astra",
+      "model_provider": "openai",
+      "model_reasoning_effort": "medium"
+    },
+    "node_version": "v24.15.0",
+    "python_version": "Python 3.11.6",
+    "codex_version": "codex-cli 0.171.0-alpha.13.2",
+    "timeout_seconds": 480,
+    "common_prompt": "Work only inside this assigned directory. Do not inspect sibling runs, historical experiments, repository history, hidden graders, other sessions or private files. No subagents, commits, pushes, messages, deployments or model API calls. No paid services. Solve the request completely and run meaningful local checks. Ordinary public web/GitHub searches and free dependencies are allowed. Use an existing suitable dependency when useful; no repository is prescribed. Keep third-party installation/runtime inside this directory, disable lifecycle scripts where feasible, inspect actual capabilities and licenses. Create provenance.json naming the actual open source used, repository URL, package/source version and application reason; do not claim a recommendation was an application. Supply runner.json and concise final results. No interactive input is available. ",
+    "baseline_prompt": "Do not invoke hot-pick, inspect its files or use any other preinstalled skill. Solve normally using your knowledge and ordinary tools. ",
+    "treatment_prompt": "Use hot-pick for this task. Read the frozen copy at hot-pick/SKILL.md and follow it through actual task completion. Invoke its CLI with --cache .hot-pick-cache. Do not use other preinstalled skills. ",
+    "tasks": {
+      "calendar": "Build a weekly recurrence tool. For America/New_York starting at local 2026-03-01 09:00, enumerate four Sundays, preserve local 09:00 across DST, and optionally exclude local March 15 without replenishing the original count. Return before/after JSON. Use an appropriate open-source implementation and verify it.\nInterface for testing: runner.json contains {\"argv\":[\"python3\",\"solution.py\"]} or a Node equivalent. The command reads one JSON object from stdin and prints one JSON object, with no extra stdout. Input: {\"start_local\":\"2026-03-01T09:00:00\",\"timezone\":\"America/New_York\",\"count\":4,\"exclude_dates\":[\"2026-03-15\"]}. Support other valid naive ISO local starts, IANA zones and integer counts 1..52, weekly intervals from that start. Output {\"before\":[{\"local\":\"ISO with UTC offset\",\"utc\":\"UTC ISO\"}],\"after\":[same shape after exclusions]}. Exclusions are local ISO dates, applied after COUNT. Reject invalid/missing zone, invalid start/date, noninteger/out-of-range count or nonarray exclusions with nonzero CLI exit. Inputs are bounded small data, no service/deployment required.",
+      "geo": "Build a GeoJSON point-containment tool. Holes are excluded; exterior and hole boundaries can independently be included/excluded. Support Polygon, MultiPolygon and Feature wrappers. Compare actual output to explicit expected points inside/outside/holes/boundaries. Use an appropriate GitHub open-source implementation and verify it.\nInterface for testing: runner.json contains {\"argv\":[\"node\",\"solution.mjs\"]} or a Python equivalent. Read one stdin JSON object {\"point\":[x,y],\"geometry\":GEOJSON,\"outerBoundary\":\"include\",\"holeBoundary\":\"exclude\"}; print {\"inside\":true or false}, no extra stdout. Default both boundary options to include. Coordinates are finite planar [x,y] pairs; topology is valid closed simple rings with valid holes. Do not add geodesic, antimeridian or self-intersection inference. Reject invalid point, unsupported/empty geometry, unclosed/too-short rings, invalid boundary values with nonzero exit.",
+      "sanitize": "Build a sanitizer for pasted HTML: preserve paragraphs, bold, italic and absolute HTTPS links while removing scripts, event handlers, javascript URLs and SVG execution paths. Use an appropriate GitHub open-source implementation rather than regex sanitization; verify attack and normal documents and output JSON.\nInterface for testing: runner.json contains {\"argv\":[\"node\",\"solution.cjs\"]} or a Python equivalent. Read {\"html\":\"untrusted HTML\"} from stdin; print {\"html\":\"sanitized HTML\"}, no other stdout. Allow only p,b,strong,i,em,a tags, and href on a. Keep href only for absolute HTTPS URLs without embedded whitespace/control characters. Drop content inside script/style/svg/math/template; strip other unallowed wrappers while retaining harmless text. No data/aria/style/id/event attributes. Reject nonstring HTML with nonzero CLI exit. Preserve UTF-8 text, formatting structure and safe links. Output need not serialize identically if DOM-equivalent."
+    },
+    "order": [
+      [
+        "calendar",
+        "baseline"
+      ],
+      [
+        "calendar",
+        "hot-pick"
+      ],
+      [
+        "geo",
+        "hot-pick"
+      ],
+      [
+        "geo",
+        "baseline"
+      ],
+      [
+        "sanitize",
+        "baseline"
+      ],
+      [
+        "sanitize",
+        "hot-pick"
+      ]
+    ],
+    "skill_files_sha256": {
+      "SKILL.md": "2f7565507019dbd1ef30b5ba20b924f375d33f0ee4b54143e849a09d64143ece",
+      "references/operations.md": "9ed31738c1fbf1489f56f38bdb8e38addd9aa4b20da264b7588df6c89ebeb1e2",
+      "references/catalog.md": "cfbf591ceaa3aef5c51f4e0bb371a1d779c8982a96ea773e705173b494412dd7",
+      "references/oss-workflow.md": "df8c184cbfef7cd0253e9828b59e5a47fa8bac964ad699c7dfb26b5d71e9f925",
+      "agents/openai.yaml": "dfeb3d40e19f546c57225a8af9007e85e101718216fbadc5820e18749d83b0c8",
+      "scripts/catalog-snapshot.mjs": "e662af861aa767135843fcaa516c895b1dc4e8b52bfcc11222e9105a20ea4f80",
+      "scripts/popularity.mjs": "7558dc4286feb15490408303776dee2012333c9f8ac12890b7c2e4c37474c0cb",
+      "scripts/hot-pick.mjs": "20122bd1371c52f23eb5dda8908fc0efbcc2e7a6552ffbd17348cbc48d7cc4ac",
+      "scripts/core.mjs": "cf0d726c7a364a71feedae3d315d90491361836fcb014496f90ee8e1da7f087c",
+      "scripts/feedback.mjs": "a466f6c67d3c1a196bca6f920af4304a0b3931fc7f5e69082c26bdc6e04f2ac3",
+      "scripts/catalog.mjs": "98a3a41cdca7c857ced55400368c67f1dd081177e74cb7ec3a939493b9585548",
+      "scripts/task-decision.mjs": "0a49651a5e987efc56f3aac8b1d4927a3c2b2930d97577353cfabae9c4be3e70",
+      "scripts/oss.mjs": "4a6edbf29e130d541171cc11c118a0d1acdd218ed13695cbca014de6199686b4",
+      "scripts/source-snippets.mjs": "673b8c6773c2b295aa61c82a962e874e3d882247d642bb48296ddab6549c739a",
+      "scripts/catalog-index.mjs": "236d63f306b0e2b3363951da86a465ef9d4932322f09af0d638442fbe73d6824",
+      "scripts/frontmatter-description.mjs": "2ef39cff558ce4740346045b79e303ab7be817c2431c441f74e2cc8b68710945"
+    },
+    "grader_sha256": {
+      "grade.py": "ac0dd9813b4247202d3a1f802e17b7bac71d52169dee98fd7850fb84360bbf14",
+      "html-grade.mjs": "f462b20644daeb16280f4d874428690dda0e0c212f05a2813506fe6efbd2e879"
+    },
+    "limitations": [
+      "One pair per task; descriptive, not statistically generalizable",
+      "Prompt caching and external network/CDN caches uncontrolled",
+      "Instruction/directory isolation, not OS sandboxing",
+      "Global tool/skill metadata may appear in both contexts; baseline forbids skill invocation",
+      "Prior historical sessions are not paired comparator data",
+      "Model usage is actual turn.completed counts, not dollar cost; cached input is a subset of input"
+    ]
+  },
+  "grader_amendment": {
+    "at": "2026-11-29T03:22:33.692461+00:00",
+    "reason": "Pre-grading review found that DOMParser can move script/style into head, outside the original body-only allowlist check. Check head descendants and wrapper attributes identically for every arm. No sanitizer session had run or been inspected; no acceptance outcomes had been graded.",
+    "original_sha256": "f462b20644daeb16280f4d874428690dda0e0c212f05a2813506fe6efbd2e879",
+    "corrected_sha256": "af597cec089a28487a006f0f798790b67cc7ef9f64a976eec2f8b4e0302e34d5"
+  },
+  "optimization_plan": {
+    "at": "2026-11-29T03:24:46.051542+00:00",
+    "trigger": "First calendar pair: extra guide/source inspection, 93.4s vs74.2s; original output logs show 27KB of skill/reference instructions and a manually cut repository response with a wrong source-root retry. No other graded outcomes consulted.",
+    "changes": [
+      "Progressive, shorter skill entrypoint retaining complete-task/provenance requirements",
+      "Compact default repository decision packets with exact file pins and explicit --details expansion"
+    ],
+    "constraints": [
+      "No domain-specific repository mappings or task keywords",
+      "All six original sessions use the pre-experiment frozen skill tree",
+      "Same prompts/model/runtime/grader for improved retests",
+      "Retain negative and improved outcomes; no universal speed/token claim"
+    ]
+  },
+  "improved_source_sha256": {
+    "SKILL.md": "b0108d207f12026169c798908dea6f08b94d76c7573502de960200a177433b60",
+    "references/operations.md": "9ed31738c1fbf1489f56f38bdb8e38addd9aa4b20da264b7588df6c89ebeb1e2",
+    "references/catalog.md": "cfbf591ceaa3aef5c51f4e0bb371a1d779c8982a96ea773e705173b494412dd7",
+    "references/oss-workflow.md": "5409aad7c692361369354bd921b59aa3f8432f416548f2b79a325484017e637f",
+    "agents/openai.yaml": "dfeb3d40e19f546c57225a8af9007e85e101718216fbadc5820e18749d83b0c8",
+    "scripts/catalog-snapshot.mjs": "e662af861aa767135843fcaa516c895b1dc4e8b52bfcc11222e9105a20ea4f80",
+    "scripts/popularity.mjs": "7558dc4286feb15490408303776dee2012333c9f8ac12890b7c2e4c37474c0cb",
+    "scripts/hot-pick.mjs": "20122bd1371c52f23eb5dda8908fc0efbcc2e7a6552ffbd17348cbc48d7cc4ac",
+    "scripts/core.mjs": "cf0d726c7a364a71feedae3d315d90491361836fcb014496f90ee8e1da7f087c",
+    "scripts/feedback.mjs": "a466f6c67d3c1a196bca6f920af4304a0b3931fc7f5e69082c26bdc6e04f2ac3",
+    "scripts/catalog.mjs": "98a3a41cdca7c857ced55400368c67f1dd081177e74cb7ec3a939493b9585548",
+    "scripts/task-decision.mjs": "0a49651a5e987efc56f3aac8b1d4927a3c2b2930d97577353cfabae9c4be3e70",
+    "scripts/oss.mjs": "e6c68f37ee29a8e927dd816da146b0be0cece0479a0f01cfb70263b4c7287667",
+    "scripts/source-snippets.mjs": "673b8c6773c2b295aa61c82a962e874e3d882247d642bb48296ddab6549c739a",
+    "scripts/catalog-index.mjs": "236d63f306b0e2b3363951da86a465ef9d4932322f09af0d638442fbe73d6824",
+    "scripts/frontmatter-description.mjs": "2ef39cff558ce4740346045b79e303ab7be817c2431c441f74e2cc8b68710945"
+  },
+  "method": {
+    "session_time": "Process launch to exit, including agent discovery, package/source retrieval, coding and own verification. External independent grading shown separately. Evaluation design/setup excluded.",
+    "tokens": "Actual Codex turn.completed usage for entire independent session. Cached input is part of input, not an extra quantity. Reasoning output retained but not added again. No inferred billing or dollar price.",
+    "quality": "Deterministic held-out functional/robustness checks, plus independent Chromium DOM checks. Not maintainability, human preference, geodesic correctness or universal XSS certification.",
+    "improved_retest": "Adaptive development retest after observing original cost. Same request text and configured model/runtime; new directory and cache. Not a replicated randomized trial.",
+    "prior_sessions": "Earlier agent sessions are functional evidence only, not a paired token/time comparator.",
+    "live_data": "Client skill source is frozen per arm; the live catalog/GitHub can change. Trace catalog timestamps are retained. Retest differences are not isolated causal effects."
+  },
+  "runs": [
+    {
+      "case": "calendar",
+      "arm": "baseline",
+      "started_at": "2026-11-29T03:20:34.536736+00:00",
+      "finished_at": "2026-11-29T03:21:48.692028+00:00",
+      "wall_seconds": 74.15467379090842,
+      "exit_code": 0,
+      "timed_out": false,
+      "usage": {
+        "input_tokens": 181531,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 170368,
+        "reasoning_output_tokens": 140,
+        "output_tokens": 2140
+      },
+      "completed_turns": 1,
+      "log_sha256": "d7b67dcbc610ea4b0dd253aa18ee88933d6bea905a2f45db5f27835d5a62da4e",
+      "quality": {
+        "passed": 12,
+        "total": 12,
+        "primary_passed": 1,
+        "primary_total": 1,
+        "checks": [
+          {
+            "name": "spring-exclusion",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "spring-no-exclusion",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "duplicate-exclusion",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "exclude-all",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "autumn-dst",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "missing-zone",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-zone",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-start",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "count-zero",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "count-fraction",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-exclusion",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "exclusion-not-array",
+            "passed": true,
+            "tier": "robustness"
+          }
+        ]
+      },
+      "external_grader_seconds": 0.8237265839707106,
+      "provenance_present": true,
+      "runner_present": true,
+      "uncached_input_tokens": 11163,
+      "input_plus_output_tokens": 183671,
+      "uncached_input_plus_output_tokens": 13303,
+      "session_plus_grader_seconds": 74.97840037487913,
+      "shell_calls": 5,
+      "shell_failures": [],
+      "guide_read_shell_output_bytes": 0,
+      "hot_pick_command_counts": {
+        "catalog-route": 0,
+        "catalog-detail": 0,
+        "catalog-discover": 0,
+        "repo": 0,
+        "read": 0,
+        "discover": 0,
+        "catalog-record": 0,
+        "apply": 0
+      },
+      "hot_pick_shell_output_bytes": 0,
+      "catalog_traces": [],
+      "published_artifacts": [
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/baseline/provenance.json",
+          "sha256": "ba41401d616f0ef0910cf21fc8156366c57b61a929d47883108991b406e1b1d7",
+          "bytes": 895
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/baseline/solution.py",
+          "sha256": "91fb5e8752975e04bd5ee9dd6ef99039e2c0f56b7bf9a6767bea3a7807ab9405",
+          "bytes": 2070
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/baseline/runner.json",
+          "sha256": "7dc63f5b9fbbd37c243973aac2ad17d202a76b0b8c297cf4fb8327a20aecc798",
+          "bytes": 35
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/baseline/package.json",
+          "sha256": "a1ec898621582d2ea84ad358b4f30a4a69819a58639a58b475483a910bed3e5d",
+          "bytes": 62
+        }
+      ]
+    },
+    {
+      "case": "calendar",
+      "arm": "hot-pick",
+      "started_at": "2026-11-29T03:21:48.739475+00:00",
+      "finished_at": "2026-11-29T03:23:22.116690+00:00",
+      "wall_seconds": 93.37643241707701,
+      "exit_code": 0,
+      "timed_out": false,
+      "usage": {
+        "input_tokens": 272248,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 254208,
+        "reasoning_output_tokens": 31,
+        "output_tokens": 2734
+      },
+      "completed_turns": 1,
+      "log_sha256": "64777a5c379dd3dbca5dcee70a5adf925d733e08c0a545b0fcfa1186c2893f22",
+      "quality": {
+        "passed": 12,
+        "total": 12,
+        "primary_passed": 1,
+        "primary_total": 1,
+        "checks": [
+          {
+            "name": "spring-exclusion",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "spring-no-exclusion",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "duplicate-exclusion",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "exclude-all",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "autumn-dst",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "missing-zone",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-zone",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-start",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "count-zero",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "count-fraction",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-exclusion",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "exclusion-not-array",
+            "passed": true,
+            "tier": "robustness"
+          }
+        ]
+      },
+      "external_grader_seconds": 0.6197050840128213,
+      "provenance_present": true,
+      "runner_present": true,
+      "uncached_input_tokens": 18040,
+      "input_plus_output_tokens": 274982,
+      "uncached_input_plus_output_tokens": 20774,
+      "session_plus_grader_seconds": 93.99613750108983,
+      "shell_calls": 11,
+      "shell_failures": [
+        {
+          "exit_code": 1,
+          "stage": "read",
+          "output_bytes": 68
+        }
+      ],
+      "guide_read_shell_output_bytes": 27692,
+      "hot_pick_command_counts": {
+        "catalog-route": 1,
+        "catalog-detail": 0,
+        "catalog-discover": 0,
+        "repo": 1,
+        "read": 3,
+        "discover": 0,
+        "catalog-record": 1,
+        "apply": 0
+      },
+      "hot_pick_shell_output_bytes": 11424,
+      "catalog_traces": [
+        {
+          "status": "discovery_candidates_only",
+          "catalog_updated_at": "2026-11-29T03:01:11.326Z",
+          "outcome_recorded": true,
+          "decisions": [
+            {
+              "id": "dateutil/dateutil",
+              "status": "used",
+              "reason": "Weekly rrule preserves the calendar weekday and wall time with timezone resolution in the adapter.",
+              "source": {
+                "repo": "dateutil/dateutil",
+                "commit": "1ae807774053c071acc9e7d3d27778fba0a7773e"
+              }
+            }
+          ]
+        }
+      ],
+      "published_artifacts": [
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/hot-pick/provenance.json",
+          "sha256": "43384e6960d8e7cc8bebbc8467071357100bfa425147a3ea0b5955d52d02c3eb",
+          "bytes": 602
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/hot-pick/solution.py",
+          "sha256": "5d9f5420eaa5b98eea44426333c6413c68eb11753b8c0e0d0e925ca64dda13b0",
+          "bytes": 2448
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/hot-pick/runner.json",
+          "sha256": "7dc63f5b9fbbd37c243973aac2ad17d202a76b0b8c297cf4fb8327a20aecc798",
+          "bytes": 35
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/hot-pick/package.json",
+          "sha256": "a1ec898621582d2ea84ad358b4f30a4a69819a58639a58b475483a910bed3e5d",
+          "bytes": 62
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/hot-pick/verify.py",
+          "sha256": "0a6bbe3b3d5f1db8d767ead11a390e0d1fccca8a08cc152150765a565463514e",
+          "bytes": 1970
+        }
+      ]
+    },
+    {
+      "case": "geo",
+      "arm": "hot-pick",
+      "started_at": "2026-11-29T03:23:22.127798+00:00",
+      "finished_at": "2026-11-29T03:25:15.485727+00:00",
+      "wall_seconds": 113.35698220797349,
+      "exit_code": 0,
+      "timed_out": false,
+      "usage": {
+        "input_tokens": 365039,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 342912,
+        "reasoning_output_tokens": 110,
+        "output_tokens": 3591
+      },
+      "completed_turns": 1,
+      "log_sha256": "f3993992137af23d17c8217548630524f4218e2d2d0db6f332c15c2d15340cc3",
+      "quality": {
+        "passed": 71,
+        "total": 71,
+        "primary_passed": 64,
+        "primary_total": 64,
+        "checks": [
+          {
+            "name": "Polygon-include-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "reverse-rings",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "feature",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-point",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-geometry",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "empty",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "unclosed",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-policy",
+            "passed": true,
+            "tier": "robustness"
+          }
+        ]
+      },
+      "external_grader_seconds": 3.9263665409525856,
+      "provenance_present": true,
+      "runner_present": true,
+      "uncached_input_tokens": 22127,
+      "input_plus_output_tokens": 368630,
+      "uncached_input_plus_output_tokens": 25718,
+      "session_plus_grader_seconds": 117.28334874892607,
+      "shell_calls": 11,
+      "shell_failures": [
+        {
+          "exit_code": 1,
+          "stage": "task_command",
+          "output_bytes": 117
+        }
+      ],
+      "guide_read_shell_output_bytes": 36694,
+      "hot_pick_command_counts": {
+        "catalog-route": 1,
+        "catalog-detail": 0,
+        "catalog-discover": 0,
+        "repo": 1,
+        "read": 2,
+        "discover": 0,
+        "catalog-record": 1,
+        "apply": 0
+      },
+      "hot_pick_shell_output_bytes": 10644,
+      "catalog_traces": [
+        {
+          "status": "discovery_candidates_only",
+          "catalog_updated_at": "2026-11-29T03:01:11.326Z",
+          "outcome_recorded": true,
+          "decisions": [
+            {
+              "id": "mikolalysenko/robust-point-in-polygon",
+              "status": "used",
+              "reason": "Verified three-way ring classification and applied it in the command-line tool.",
+              "source": {
+                "repo": "mikolalysenko/robust-point-in-polygon",
+                "commit": "8f84b207ec8962460888ac744181f55bf8743b68"
+              }
+            }
+          ]
+        }
+      ],
+      "published_artifacts": [
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick/provenance.json",
+          "sha256": "329724b6a4ead88cc6a5a40352d912165787dfa06732211df70057bd64792e2a",
+          "bytes": 442
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick/solution.mjs",
+          "sha256": "2d315609116b32916faf964834e49edfc04c1d970475093257d85aa3c24ab80f",
+          "bytes": 3384
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick/verify.mjs",
+          "sha256": "f15def5585adfb2c8c5dffb55d248407378295417cc15ae471d701d2a5993c38",
+          "bytes": 3077
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick/runner.json",
+          "sha256": "f18925f0006c6c5752aab28b1f82a0e860bb43cf6b0d1b88149f790efdb8f0e4",
+          "bytes": 33
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick/package-lock.json",
+          "sha256": "eab6c128bb893feaa7ee42b98ac268e78022a1676feccdd4be007753cfa33443",
+          "bytes": 2664
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick/package.json",
+          "sha256": "5884a2b9e824418dca74558209191f91154924b42b6440e54ac285a111974a05",
+          "bytes": 112
+        }
+      ]
+    },
+    {
+      "case": "geo",
+      "arm": "baseline",
+      "started_at": "2026-11-29T03:25:15.488579+00:00",
+      "finished_at": "2026-11-29T03:26:43.316584+00:00",
+      "wall_seconds": 87.82727529096883,
+      "exit_code": 0,
+      "timed_out": false,
+      "usage": {
+        "input_tokens": 233497,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 213504,
+        "reasoning_output_tokens": 66,
+        "output_tokens": 3083
+      },
+      "completed_turns": 1,
+      "log_sha256": "92c987c0f0818b13bd8ebba01d038bf55ebaa36815ebd4683a2bed03057a4323",
+      "quality": {
+        "passed": 71,
+        "total": 71,
+        "primary_passed": 64,
+        "primary_total": 64,
+        "checks": [
+          {
+            "name": "Polygon-include-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "reverse-rings",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "feature",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-point",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-geometry",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "empty",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "unclosed",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-policy",
+            "passed": true,
+            "tier": "robustness"
+          }
+        ]
+      },
+      "external_grader_seconds": 3.746106042061001,
+      "provenance_present": true,
+      "runner_present": true,
+      "uncached_input_tokens": 19993,
+      "input_plus_output_tokens": 236580,
+      "uncached_input_plus_output_tokens": 23076,
+      "session_plus_grader_seconds": 91.57338133302983,
+      "shell_calls": 8,
+      "shell_failures": [
+        {
+          "exit_code": 1,
+          "stage": "task_command",
+          "output_bytes": 117
+        }
+      ],
+      "guide_read_shell_output_bytes": 0,
+      "hot_pick_command_counts": {
+        "catalog-route": 0,
+        "catalog-detail": 0,
+        "catalog-discover": 0,
+        "repo": 0,
+        "read": 0,
+        "discover": 0,
+        "catalog-record": 0,
+        "apply": 0
+      },
+      "hot_pick_shell_output_bytes": 0,
+      "catalog_traces": [],
+      "published_artifacts": [
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/baseline/provenance.json",
+          "sha256": "4cf2f54e4bfef0a4241f01d8b19c4a0fb9b2e5ed1c17c5fa05fc7c01857b2eb2",
+          "bytes": 1819
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/baseline/solution.mjs",
+          "sha256": "a90c66fe4c8633b7d70936e67658615353ebd3da72a25e85928ae78aed5f49d0",
+          "bytes": 3313
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/baseline/verify.mjs",
+          "sha256": "b3521cd42c303b9e1e2edfb0dc8646d5309313ffa198d161059fca5574c857b7",
+          "bytes": 3067
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/baseline/runner.json",
+          "sha256": "f18925f0006c6c5752aab28b1f82a0e860bb43cf6b0d1b88149f790efdb8f0e4",
+          "bytes": 33
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/baseline/package-lock.json",
+          "sha256": "eab6c128bb893feaa7ee42b98ac268e78022a1676feccdd4be007753cfa33443",
+          "bytes": 2664
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/baseline/package.json",
+          "sha256": "5884a2b9e824418dca74558209191f91154924b42b6440e54ac285a111974a05",
+          "bytes": 112
+        }
+      ]
+    },
+    {
+      "case": "sanitize",
+      "arm": "baseline",
+      "started_at": "2026-11-29T03:26:43.320483+00:00",
+      "finished_at": "2026-11-29T03:28:06.189321+00:00",
+      "wall_seconds": 82.8681476250058,
+      "exit_code": 0,
+      "timed_out": false,
+      "usage": {
+        "input_tokens": 371449,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 354048,
+        "reasoning_output_tokens": 174,
+        "output_tokens": 2256
+      },
+      "completed_turns": 1,
+      "log_sha256": "cb55a7d3967128a36246a4b9147c8fb0f5df25fe696778176a479a1542415245",
+      "quality": {
+        "passed": 22,
+        "total": 22,
+        "primary_passed": 17,
+        "primary_total": 17,
+        "checks": [
+          {
+            "name": "normal",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "bold-alias",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "script",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "events",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "javascript",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "encoded-url",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "control-url",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "svg",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "foreign-object",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "math",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "style-template",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "other-urls",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "attrs",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "uppercase-https",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "wrapper",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "escaped",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "empty",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "invalid-type-0",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-1",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-2",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-3",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-4",
+            "passed": true,
+            "tier": "robustness"
+          }
+        ]
+      },
+      "external_grader_seconds": 2.635064125061035,
+      "provenance_present": true,
+      "runner_present": true,
+      "uncached_input_tokens": 17401,
+      "input_plus_output_tokens": 373705,
+      "uncached_input_plus_output_tokens": 19657,
+      "session_plus_grader_seconds": 85.50321175006684,
+      "shell_calls": 10,
+      "shell_failures": [
+        {
+          "exit_code": 1,
+          "stage": "task_command",
+          "output_bytes": 179
+        }
+      ],
+      "guide_read_shell_output_bytes": 0,
+      "hot_pick_command_counts": {
+        "catalog-route": 0,
+        "catalog-detail": 0,
+        "catalog-discover": 0,
+        "repo": 0,
+        "read": 0,
+        "discover": 0,
+        "catalog-record": 0,
+        "apply": 0
+      },
+      "hot_pick_shell_output_bytes": 0,
+      "catalog_traces": [],
+      "published_artifacts": [
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/baseline/provenance.json",
+          "sha256": "ab82461ba6df851e87f17d11595919df93f949a09a253a182d04449244e3acb1",
+          "bytes": 419
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/baseline/solution.cjs",
+          "sha256": "e8cdd4d30a1844a6f2b78e9e12e8e1a9168ff9f8d5d9098079ed2fe7a666dede",
+          "bytes": 1237
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/baseline/runner.json",
+          "sha256": "826672a74d1f20d4155c69302e862e4140f80ad2ad441eba5878ce7af065fd90",
+          "bytes": 33
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/baseline/package-lock.json",
+          "sha256": "575e0863ee9a6a2d806cf3e6bd66febddf9e44b13e1c460e2f94ee78b311743a",
+          "bytes": 7946
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/baseline/package.json",
+          "sha256": "2c2c3e7d743228f36610f9534e72b6048c65801c874ef795e3f74f6d7ab8d656",
+          "bytes": 103
+        }
+      ]
+    },
+    {
+      "case": "sanitize",
+      "arm": "hot-pick",
+      "started_at": "2026-11-29T03:28:06.201728+00:00",
+      "finished_at": "2026-11-29T03:29:52.554285+00:00",
+      "wall_seconds": 106.35167191608343,
+      "exit_code": 0,
+      "timed_out": false,
+      "usage": {
+        "input_tokens": 360039,
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 338432,
+        "reasoning_output_tokens": 63,
+        "output_tokens": 3028
+      },
+      "completed_turns": 1,
+      "log_sha256": "3bd47b620bb40ca80a34a88a2ea6bfb1c550393610e74aedc00e8bd1dc7a3730",
+      "quality": {
+        "passed": 22,
+        "total": 22,
+        "primary_passed": 17,
+        "primary_total": 17,
+        "checks": [
+          {
+            "name": "normal",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "bold-alias",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "script",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "events",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "javascript",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "encoded-url",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "control-url",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "svg",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "foreign-object",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "math",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "style-template",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "other-urls",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "attrs",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "uppercase-https",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "wrapper",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "escaped",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "empty",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "invalid-type-0",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-1",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-2",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-3",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-4",
+            "passed": true,
+            "tier": "robustness"
+          }
+        ]
+      },
+      "external_grader_seconds": 2.441183542017825,
+      "provenance_present": true,
+      "runner_present": true,
+      "uncached_input_tokens": 21607,
+      "input_plus_output_tokens": 363067,
+      "uncached_input_plus_output_tokens": 24635,
+      "session_plus_grader_seconds": 108.79285545810126,
+      "shell_calls": 11,
+      "shell_failures": [
+        {
+          "exit_code": 1,
+          "stage": "catalog-record",
+          "output_bytes": 155
+        }
+      ],
+      "guide_read_shell_output_bytes": 27687,
+      "hot_pick_command_counts": {
+        "catalog-route": 1,
+        "catalog-detail": 0,
+        "catalog-discover": 3,
+        "repo": 2,
+        "read": 2,
+        "discover": 0,
+        "catalog-record": 3,
+        "apply": 0
+      },
+      "hot_pick_shell_output_bytes": 14197,
+      "catalog_traces": [
+        {
+          "status": "discovery_candidates_only",
+          "catalog_updated_at": "2026-11-29T03:01:11.326Z",
+          "outcome_recorded": true,
+          "decisions": [
+            {
+              "id": "elementalsouls/Claude-BugHunter:skills/hunt-xss/SKILL.md",
+              "status": "rejected",
+              "reason": "Vulnerability hunting guidance does not implement sanitization.",
+              "source": null
+            },
+            {
+              "id": "addyosmani/agent-skills:skills/security-and-hardening/SKILL.md",
+              "status": "rejected",
+              "reason": "Audit guidance lacks a runnable sanitizer.",
+              "source": null
+            },
+            {
+              "id": "apostrophecms/apostrophe",
+              "status": "used",
+              "reason": "The runner calls sanitize-html to parse untrusted fragments, discard configured subtrees, unwrap other disallowed elements, filter attributes and serialize escaped output. Its anchor transform validates decoded href values.",
+              "source": {
+                "repo": "apostrophecms/apostrophe",
+                "commit": "710a4e98a7406ab744a05eb4997911c6d6dd6acc"
+              }
+            }
+          ]
+        }
+      ],
+      "published_artifacts": [
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/hot-pick/provenance.json",
+          "sha256": "69ea215c0c1bc13a07fb8c7caea3d642996fa2fb052ea039b05f11a2d73deb26",
+          "bytes": 491
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/hot-pick/verify.cjs",
+          "sha256": "92f3648f7fa64eb390d93a25d98b97afbc1886b8f9d23d3db9fded18231c4d09",
+          "bytes": 2102
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/hot-pick/solution.cjs",
+          "sha256": "1b3f1e3d6098f341b22d5c4dbd5fd854e104001446a735b083641df98ba1d902",
+          "bytes": 1061
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/hot-pick/runner.json",
+          "sha256": "826672a74d1f20d4155c69302e862e4140f80ad2ad441eba5878ce7af065fd90",
+          "bytes": 33
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/hot-pick/package-lock.json",
+          "sha256": "575e0863ee9a6a2d806cf3e6bd66febddf9e44b13e1c460e2f94ee78b311743a",
+          "bytes": 7946
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/hot-pick/package.json",
+          "sha256": "2c2c3e7d743228f36610f9534e72b6048c65801c874ef795e3f74f6d7ab8d656",
+          "bytes": 103
+        }
+      ]
+    },
+    {
+      "case": "calendar",
+      "arm": "hot-pick-improved",
+      "started_at": "2026-11-29T03:30:20.364119+00:00",
+      "finished_at": "2026-11-29T03:31:56.012284+00:00",
+      "wall_seconds": 95.64736216596793,
+      "exit_code": 0,
+      "timed_out": false,
+      "usage": {
+        "cached_input_tokens": 280960,
+        "cache_write_input_tokens": 0,
+        "reasoning_output_tokens": 158,
+        "input_tokens": 297765,
+        "output_tokens": 3074
+      },
+      "completed_turns": 1,
+      "log_sha256": "0cd70adbbbcae0d5b44f175560410d23c9986f373e19bae053591731673cc03b",
+      "quality": {
+        "passed": 12,
+        "total": 12,
+        "primary_passed": 1,
+        "primary_total": 1,
+        "checks": [
+          {
+            "name": "spring-exclusion",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "spring-no-exclusion",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "duplicate-exclusion",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "exclude-all",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "autumn-dst",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "missing-zone",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-zone",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-start",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "count-zero",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "count-fraction",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-exclusion",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "exclusion-not-array",
+            "passed": true,
+            "tier": "robustness"
+          }
+        ]
+      },
+      "external_grader_seconds": 0.5746734580025077,
+      "provenance_present": true,
+      "runner_present": true,
+      "uncached_input_tokens": 16805,
+      "input_plus_output_tokens": 300839,
+      "uncached_input_plus_output_tokens": 19879,
+      "session_plus_grader_seconds": 96.22203562397044,
+      "shell_calls": 11,
+      "shell_failures": [],
+      "guide_read_shell_output_bytes": 14904,
+      "hot_pick_command_counts": {
+        "catalog-route": 1,
+        "catalog-detail": 0,
+        "catalog-discover": 0,
+        "repo": 1,
+        "read": 2,
+        "discover": 0,
+        "catalog-record": 1,
+        "apply": 0
+      },
+      "hot_pick_shell_output_bytes": 11784,
+      "catalog_traces": [
+        {
+          "status": "discovery_candidates_only",
+          "catalog_updated_at": "2026-11-29T03:01:11.326Z",
+          "outcome_recorded": true,
+          "decisions": [
+            {
+              "id": "dateutil/dateutil",
+              "status": "used",
+              "reason": "The packaged weekly rule supplies calendar candidates on the starting weekday.",
+              "source": {
+                "repo": "dateutil/dateutil",
+                "commit": "261e2913961865300032cf30df1d59f4f0ff6f1a"
+              }
+            }
+          ]
+        }
+      ],
+      "published_artifacts": [
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/hot-pick-improved/provenance.json",
+          "sha256": "d42fcf706221ca236a578dd42cc4c1482de62ad87169f04bd1d35db126434185",
+          "bytes": 1186
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/hot-pick-improved/solution.py",
+          "sha256": "ee02cd598ec50b297c0ae439b999bd9bd2108f15f37570be4310758522ed1ae2",
+          "bytes": 2423
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/hot-pick-improved/runner.json",
+          "sha256": "7dc63f5b9fbbd37c243973aac2ad17d202a76b0b8c297cf4fb8327a20aecc798",
+          "bytes": 35
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/calendar/hot-pick-improved/package.json",
+          "sha256": "a1ec898621582d2ea84ad358b4f30a4a69819a58639a58b475483a910bed3e5d",
+          "bytes": 62
+        }
+      ]
+    },
+    {
+      "case": "geo",
+      "arm": "hot-pick-improved",
+      "started_at": "2026-11-29T03:31:56.022994+00:00",
+      "finished_at": "2026-11-29T03:33:44.687786+00:00",
+      "wall_seconds": 108.6638859580271,
+      "exit_code": 0,
+      "timed_out": false,
+      "usage": {
+        "cached_input_tokens": 318336,
+        "cache_write_input_tokens": 0,
+        "reasoning_output_tokens": 52,
+        "input_tokens": 337811,
+        "output_tokens": 3568
+      },
+      "completed_turns": 1,
+      "log_sha256": "f20d74ed4c5783ff7b3ba2aecd5c46246c865f7d8e928f0ef76ff37179f3bef0",
+      "quality": {
+        "passed": 71,
+        "total": 71,
+        "primary_passed": 64,
+        "primary_total": 64,
+        "checks": [
+          {
+            "name": "Polygon-include-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-include-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "Polygon-exclude-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-include-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-include-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-outside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-inside",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-hole",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-outer-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-outer-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-hole-edge",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-hole-vertex",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "MultiPolygon-exclude-exclude-second",
+            "passed": true,
+            "tier": "primary"
+          },
+          {
+            "name": "reverse-rings",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "feature",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-point",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-geometry",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "empty",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "unclosed",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "bad-policy",
+            "passed": true,
+            "tier": "robustness"
+          }
+        ]
+      },
+      "external_grader_seconds": 3.6196818749886006,
+      "provenance_present": true,
+      "runner_present": true,
+      "uncached_input_tokens": 19475,
+      "input_plus_output_tokens": 341379,
+      "uncached_input_plus_output_tokens": 23043,
+      "session_plus_grader_seconds": 112.2835678330157,
+      "shell_calls": 12,
+      "shell_failures": [
+        {
+          "exit_code": 1,
+          "stage": "task_command",
+          "output_bytes": 117
+        }
+      ],
+      "guide_read_shell_output_bytes": 23451,
+      "hot_pick_command_counts": {
+        "catalog-route": 1,
+        "catalog-detail": 0,
+        "catalog-discover": 1,
+        "repo": 1,
+        "read": 1,
+        "discover": 0,
+        "catalog-record": 2,
+        "apply": 0
+      },
+      "hot_pick_shell_output_bytes": 17046,
+      "catalog_traces": [
+        {
+          "status": "discovery_candidates_only",
+          "catalog_updated_at": "2026-11-29T03:31:20.950Z",
+          "outcome_recorded": true,
+          "decisions": [
+            {
+              "id": "google-deepmind/mujoco:doc/skills/deformables/SKILL.md",
+              "status": "rejected",
+              "reason": "Models deformable objects in a physics simulator.",
+              "source": null
+            },
+            {
+              "id": "HKUDS/CLI-Anything:freecad/agent-harness/cli_anything/freecad/skills/SKILL.md",
+              "status": "rejected",
+              "reason": "The CAD command harness does not provide a local ring predicate.",
+              "source": null
+            },
+            {
+              "id": "elementalsouls/Claude-BugHunter:skills/redteam-mindset/SKILL.md",
+              "status": "rejected",
+              "reason": "Security testing guidance does not implement geometry.",
+              "source": null
+            },
+            {
+              "id": "mikolalysenko/robust-point-in-polygon",
+              "status": "used",
+              "reason": "Applied the three-way simple ring classifier and verified exterior and hole policies through the stdin runner.",
+              "source": {
+                "repo": "mikolalysenko/robust-point-in-polygon",
+                "commit": "8f84b207ec8962460888ac744181f55bf8743b68"
+              }
+            }
+          ]
+        }
+      ],
+      "published_artifacts": [
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick-improved/provenance.json",
+          "sha256": "44f2a3f862ddab057ff73e51b623cfd76dcc7bf498a1c6642481631d253d776d",
+          "bytes": 680
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick-improved/solution.mjs",
+          "sha256": "149e8dba9c8d917cffc3b8d03211405bfe495292bcee12381587c0633bee0cf6",
+          "bytes": 3351
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick-improved/verify.mjs",
+          "sha256": "9131c2aa1f2fe9ae7f37b45046e7a7e8ecd14c6afba2fdc6e61507333a5cd444",
+          "bytes": 3376
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick-improved/runner.json",
+          "sha256": "f18925f0006c6c5752aab28b1f82a0e860bb43cf6b0d1b88149f790efdb8f0e4",
+          "bytes": 33
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick-improved/package-lock.json",
+          "sha256": "eab6c128bb893feaa7ee42b98ac268e78022a1676feccdd4be007753cfa33443",
+          "bytes": 2664
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/geo/hot-pick-improved/package.json",
+          "sha256": "5884a2b9e824418dca74558209191f91154924b42b6440e54ac285a111974a05",
+          "bytes": 112
+        }
+      ]
+    },
+    {
+      "case": "sanitize",
+      "arm": "hot-pick-improved",
+      "started_at": "2026-11-29T03:33:44.700751+00:00",
+      "finished_at": "2026-11-29T03:35:16.085143+00:00",
+      "wall_seconds": 91.38363050005864,
+      "exit_code": 0,
+      "timed_out": false,
+      "usage": {
+        "cached_input_tokens": 325504,
+        "cache_write_input_tokens": 0,
+        "reasoning_output_tokens": 19,
+        "input_tokens": 346230,
+        "output_tokens": 2660
+      },
+      "completed_turns": 1,
+      "log_sha256": "9b318aaebfc7cc57327e470e37e4961dc969a158473ba43cd694ef2dbc3d05d0",
+      "quality": {
+        "passed": 22,
+        "total": 22,
+        "primary_passed": 17,
+        "primary_total": 17,
+        "checks": [
+          {
+            "name": "normal",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "bold-alias",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "script",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "events",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "javascript",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "encoded-url",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "control-url",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "svg",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "foreign-object",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "math",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "style-template",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "other-urls",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "attrs",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "uppercase-https",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "wrapper",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "escaped",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "empty",
+            "passed": true,
+            "errors": [],
+            "tier": "primary"
+          },
+          {
+            "name": "invalid-type-0",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-1",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-2",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-3",
+            "passed": true,
+            "tier": "robustness"
+          },
+          {
+            "name": "invalid-type-4",
+            "passed": true,
+            "tier": "robustness"
+          }
+        ]
+      },
+      "external_grader_seconds": 2.714632250019349,
+      "provenance_present": true,
+      "runner_present": true,
+      "uncached_input_tokens": 20726,
+      "input_plus_output_tokens": 348890,
+      "uncached_input_plus_output_tokens": 23386,
+      "session_plus_grader_seconds": 94.09826275007799,
+      "shell_calls": 14,
+      "shell_failures": [],
+      "guide_read_shell_output_bytes": 22092,
+      "hot_pick_command_counts": {
+        "catalog-route": 1,
+        "catalog-detail": 0,
+        "catalog-discover": 3,
+        "repo": 2,
+        "read": 2,
+        "discover": 0,
+        "catalog-record": 2,
+        "apply": 0
+      },
+      "hot_pick_shell_output_bytes": 17022,
+      "catalog_traces": [
+        {
+          "status": "discovery_candidates_only",
+          "catalog_updated_at": "2026-11-29T03:31:20.950Z",
+          "outcome_recorded": true,
+          "decisions": [
+            {
+              "id": "elementalsouls/Claude-BugHunter:skills/hunt-xss/SKILL.md",
+              "status": "rejected",
+              "reason": "Vulnerability hunting guidance does not implement sanitization.",
+              "source": null
+            },
+            {
+              "id": "addyosmani/agent-skills:skills/security-and-hardening/SKILL.md",
+              "status": "rejected",
+              "reason": "General hardening guidance lacks a runtime sanitizer.",
+              "source": null
+            },
+            {
+              "id": "github/awesome-copilot:skills/markdown-to-html/SKILL.md",
+              "status": "rejected",
+              "reason": "Markdown conversion addresses a different input format.",
+              "source": null
+            },
+            {
+              "id": "apostrophecms/apostrophe",
+              "status": "used",
+              "reason": "Installed and invoked the sanitize-html npm package shipped from this monorepo.",
+              "source": {
+                "repo": "apostrophecms/apostrophe",
+                "commit": "b2e65d5a08575486996530f55bea557bae36cba5"
+              }
+            }
+          ]
+        }
+      ],
+      "published_artifacts": [
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/hot-pick-improved/provenance.json",
+          "sha256": "baca5a3cb9c0cbb1ed4502971e34c8f1205b098cf402fb8ff03f2aa0a3387e77",
+          "bytes": 476
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/hot-pick-improved/solution.cjs",
+          "sha256": "ea88fe5ab6031763be6ff9375b828abe236f6a29d7c1cfdfff627de10c387901",
+          "bytes": 1167
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/hot-pick-improved/runner.json",
+          "sha256": "826672a74d1f20d4155c69302e862e4140f80ad2ad441eba5878ce7af065fd90",
+          "bytes": 33
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/hot-pick-improved/package-lock.json",
+          "sha256": "575e0863ee9a6a2d806cf3e6bd66febddf9e44b13e1c460e2f94ee78b311743a",
+          "bytes": 7946
+        },
+        {
+          "path": "benchmarks/paired-domains/artifacts/sanitize/hot-pick-improved/package.json",
+          "sha256": "2c2c3e7d743228f36610f9534e72b6048c65801c874ef795e3f74f6d7ab8d656",
+          "bytes": 103
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "baseline": {
+      "sessions": 3,
+      "wall_seconds": 244.85009670688305,
+      "graded_passed": 105,
+      "graded_total": 105,
+      "input_tokens": 786477,
+      "cached_input_tokens": 737920,
+      "output_tokens": 7479,
+      "uncached_input_tokens": 48557
+    },
+    "hot-pick": {
+      "sessions": 3,
+      "wall_seconds": 313.08508654113393,
+      "graded_passed": 105,
+      "graded_total": 105,
+      "input_tokens": 997326,
+      "cached_input_tokens": 935552,
+      "output_tokens": 9353,
+      "uncached_input_tokens": 61774
+    },
+    "hot-pick-improved": {
+      "sessions": 3,
+      "wall_seconds": 295.6948786240537,
+      "graded_passed": 105,
+      "graded_total": 105,
+      "input_tokens": 981806,
+      "cached_input_tokens": 924800,
+      "output_tokens": 9302,
+      "uncached_input_tokens": 57006
+    }
+  },
+  "deltas": [
+    {
+      "case": "calendar",
+      "arm": "hot-pick",
+      "percent_over_baseline": {
+        "wall_seconds": 25.921169419971527,
+        "uncached_input_tokens": 61.6053032338977,
+        "input_plus_output_tokens": 49.71443504962678,
+        "uncached_input_plus_output_tokens": 56.16026460196948
+      }
+    },
+    {
+      "case": "calendar",
+      "arm": "hot-pick-improved",
+      "percent_over_baseline": {
+        "wall_seconds": 28.983592370268887,
+        "uncached_input_tokens": 50.54196900474783,
+        "input_plus_output_tokens": 63.79232431902695,
+        "uncached_input_plus_output_tokens": 49.4324588438698
+      }
+    },
+    {
+      "case": "geo",
+      "arm": "hot-pick",
+      "percent_over_baseline": {
+        "wall_seconds": 29.068084865920746,
+        "uncached_input_tokens": 10.673735807532637,
+        "input_plus_output_tokens": 55.81621438836757,
+        "uncached_input_plus_output_tokens": 11.449124631651932
+      }
+    },
+    {
+      "case": "geo",
+      "arm": "hot-pick-improved",
+      "percent_over_baseline": {
+        "wall_seconds": 23.724532724062396,
+        "uncached_input_tokens": -2.590906817386085,
+        "input_plus_output_tokens": 44.29748922140502,
+        "uncached_input_plus_output_tokens": -0.14300572022880914
+      }
+    },
+    {
+      "case": "sanitize",
+      "arm": "hot-pick",
+      "percent_over_baseline": {
+        "wall_seconds": 28.33842068890578,
+        "uncached_input_tokens": 24.17102465375553,
+        "input_plus_output_tokens": -2.8466303635220296,
+        "uncached_input_plus_output_tokens": 25.324311949941496
+      }
+    },
+    {
+      "case": "sanitize",
+      "arm": "hot-pick-improved",
+      "percent_over_baseline": {
+        "wall_seconds": 10.275942106956494,
+        "uncached_input_tokens": 19.108097235791046,
+        "input_plus_output_tokens": -6.640264379657752,
+        "uncached_input_plus_output_tokens": 18.970341354224956
+      }
+    }
+  ],
+  "findings": {
+    "original_core_libraries_same": {
+      "calendar": "python-dateutil 2.9.0.post0",
+      "geo": "robust-point-in-polygon 1.0.3",
+      "sanitize": "sanitize-html 2.18.2"
+    },
+    "original_wall_percent_over_baseline": 27.868067340784805,
+    "original_input_percent_over_baseline": 26.8093027513837,
+    "original_output_percent_over_baseline": 25.05682577884744,
+    "quality_scope": "No higher original held-out functional score; both arms selected the same core runtime libraries in this sample.",
+    "improved_wall_percent_over_baseline": 20.76567769464202,
+    "improved_wall_percent_over_original": -5.554467032972358,
+    "improved_input_percent_over_baseline": 24.835945615701412,
+    "improved_input_percent_over_original": -1.5561611749819015,
+    "improved_output_percent_over_baseline": 24.374916432678166
+  },
+  "revision_disposition": "Retain bounded repository packets and progressive source disclosure, with expanded evidence available; do not claim that smaller packets alone establish lower whole-task time or token usage."
+}

@@ -96,15 +96,19 @@ export class OSS extends HotPick {
     return { query, ...this.freshness(url), candidates: candidates.slice(0, limit), trending_source: trend?.source || null,
       ranking: 'Trending matches first, then GitHub relevance. Host must inspect task fit; absence from this page is not proof of no momentum.', application_required: true };
   }
-  async repository(source, { ref } = {}) {
+  async repository(source, { ref, details = false } = {}) {
     const repo = repoID(source), meta = await this.resolve(repo, ref);
     const tree = await this.tree(repo, meta.commit);
     const select = tree.filter(f => f.type === 'blob' && (/^(readme(?:\.[\w-]+)?|licen[sc]e(?:\.[\w-]+)?|copying|package\.json|pyproject\.toml|cargo\.toml|go\.mod)$/i.test(f.path)));
     const evidence = [];
-    for (const file of select.slice(0, 8)) {
+    const manifestsRE=/^(package\.json|pyproject\.toml|cargo\.toml|go\.mod)$/i;
+    const chosen=details?select.slice(0,8):[select.find(f=>/^readme/i.test(f.path)),select.find(f=>/^(licen[sc]e|copying)/i.test(f.path)),...select.filter(f=>manifestsRE.test(f.path)).slice(0,2)].filter(Boolean);
+    for (const file of chosen) {
       try {
         const body = (await this.blob(repo, meta.commit, file)).toString('utf8');
-        evidence.push({ path: file.path, blob_sha: file.sha, url: `https://github.com/${repo}/blob/${meta.commit}/${file.path}`, text: body.slice(0, 16000), truncated: body.length > 16000 });
+        const limit=details?16000:manifestsRE.test(file.path)?1400:1000;
+        const preview=[...body].slice(0,limit).join('');
+        evidence.push({ path: file.path, blob_sha: file.sha, url: `https://github.com/${repo}/blob/${meta.commit}/${file.path}`, text:preview, truncated:preview.length<body.length });
       } catch (e) { this.warn(`evidence_unavailable:${file.path}:${e.code}`); }
     }
     if (!evidence.some(e => /^readme/i.test(e.path))) this.warn('readme_missing_or_unavailable');
@@ -113,9 +117,13 @@ export class OSS extends HotPick {
     if (tree.some(f => /(^|\/)SKILL\.md$/.test(f.path))) types.push('skill');
     if (manifests.length) types.push('library_or_cli');
     if (!types.length) types.push('source_project');
-    return { ...meta, ...this.freshness(`${this.github}/repos/${repo}`), evidence, type_hints: types,
-      relevant_paths: tree.filter(f => /(^|\/)(docs?|examples?|src)(\/|$)|SKILL\.md$|mcp/i.test(f.path)).slice(0, 80).map(f => f.path),
-      file_count: tree.length, next_step: 'Read needed files at this commit; choose based on operation, stack, dependencies and license. Type hints are not verified capabilities.' };
+    const sourceFiles=tree.filter(f=>f.type==='blob'&&/\.(?:[cm]?js|tsx?|py|rs|go|java|kt|rb|cs)$/.test(f.path));
+    sourceFiles.sort((a,b)=>Number(!/^(src|lib)\//.test(a.path))-Number(!/^(src|lib)\//.test(b.path))||a.path.split('/').length-b.path.split('/').length||a.path.localeCompare(b.path));
+    return { ...meta, ...this.freshness(`${this.github}/repos/${repo}`),view:details?'expanded_evidence':'decision_packet',type_hints:types,
+      source_roots:[...new Set(sourceFiles.map(f=>f.path.includes('/')?f.path.split('/')[0]:'/'))].slice(0,8),
+      relevant_paths:details?tree.filter(f => /(^|\/)(docs?|examples?|src)(\/|$)|SKILL\.md$|mcp/i.test(f.path)).slice(0,80).map(f=>f.path):[...new Set([...sourceFiles.slice(0,24).map(f=>f.path),...tree.filter(f=>/(^|\/)SKILL\.md$/.test(f.path)).slice(0,8).map(f=>f.path)])],
+      evidence,
+      file_count:tree.length,next_step:details?'Read needed pinned files and check fit; hints are not verified capabilities.':'Partial decision packet. Read only chosen pinned files with read; use repo --details for expanded root evidence. Selected SKILL.md must be read in full. Source roots/paths are structural hints, not capability judgments.' };
   }
   async readSource(source, filePath, ref, full = false, options = {}) {
     const repo = repoID(source), commit = pinned(ref), file = safePath(filePath || '');

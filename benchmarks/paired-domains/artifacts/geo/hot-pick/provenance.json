@@ -1,0 +1,8 @@
+{
+  "name": "robust-point-in-polygon",
+  "repository": "https://github.com/mikolalysenko/robust-point-in-polygon",
+  "version": "1.0.3",
+  "inspectedCommit": "8f84b207ec8962460888ac744181f55bf8743b68",
+  "license": "MIT",
+  "reason": "Used its three-way planar ring classifier for ordinary coordinate ranges so exterior and hole boundary decisions can be applied independently. The adapter handles exact vertex hits and extreme exponents."
+}

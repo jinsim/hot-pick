@@ -1,0 +1,54 @@
+{
+  "packages": [
+    {
+      "name": "robust-point-in-polygon",
+      "version": "1.0.3",
+      "license": "MIT",
+      "repository": "https://github.com/mikolalysenko/robust-point-in-polygon",
+      "applicationReason": "Classifies each simple ring as interior, boundary or exterior for independent GeoJSON boundary policies.",
+      "verifiedSourceRevision": "8f84b207ec8962460888ac744181f55bf8743b68"
+    },
+    {
+      "name": "robust-orientation",
+      "version": "1.2.1",
+      "license": "MIT",
+      "repository": "https://github.com/mikolalysenko/robust-orientation",
+      "applicationReason": "Supplies orientation predicates to the ring classifier."
+    },
+    {
+      "name": "robust-scale",
+      "version": "1.0.2",
+      "license": "MIT",
+      "repository": "https://github.com/mikolalysenko/robust-scale",
+      "applicationReason": "Scales expansion arithmetic values for robust orientation."
+    },
+    {
+      "name": "robust-subtract",
+      "version": "1.0.0",
+      "license": "MIT",
+      "repository": "https://github.com/mikolalysenko/robust-subtract",
+      "applicationReason": "Subtracts expansions for robust orientation."
+    },
+    {
+      "name": "robust-sum",
+      "version": "1.0.0",
+      "license": "MIT",
+      "repository": "https://github.com/mikolalysenko/robust-sum",
+      "applicationReason": "Adds expansions for robust orientation."
+    },
+    {
+      "name": "two-product",
+      "version": "1.0.2",
+      "license": "MIT",
+      "repository": "https://github.com/mikolalysenko/two-product",
+      "applicationReason": "Computes product expansions."
+    },
+    {
+      "name": "two-sum",
+      "version": "1.0.0",
+      "license": "MIT",
+      "repository": "https://github.com/mikolalysenko/two-sum",
+      "applicationReason": "Computes sum expansions."
+    }
+  ]
+}

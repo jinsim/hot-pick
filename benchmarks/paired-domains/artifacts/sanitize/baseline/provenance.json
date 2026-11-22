@@ -1,0 +1,8 @@
+{
+  "name": "sanitize-html",
+  "repository": "https://github.com/apostrophecms/apostrophe",
+  "source_directory": "packages/sanitize-html",
+  "version": "2.18.2",
+  "license": "MIT",
+  "application_reason": "The runner calls sanitize-html to parse pasted HTML, discard specified subtrees, filter tags and attributes, and serialize escaped output. Its anchor transform applies an additional absolute HTTPS URL check."
+}

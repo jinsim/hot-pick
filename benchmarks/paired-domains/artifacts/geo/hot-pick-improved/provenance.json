@@ -1,0 +1,10 @@
+{
+  "name": "robust-point-in-polygon",
+  "repository": "https://github.com/mikolalysenko/robust-point-in-polygon",
+  "packageVersion": "1.0.3",
+  "inspectedCommit": "8f84b207ec8962460888ac744181f55bf8743b68",
+  "license": "MIT",
+  "licenseURL": "https://github.com/mikolalysenko/robust-point-in-polygon/blob/8f84b207ec8962460888ac744181f55bf8743b68/LICENSE",
+  "applicationReason": "solution.mjs imports the installed classifier for simple planar rings. Its three-way result lets each shell and hole use its own boundary policy. The wrapper handles vertex equality and supplies exact integer arithmetic for extreme binary64 magnitudes.",
+  "dependencyLock": "package-lock.json"
+}

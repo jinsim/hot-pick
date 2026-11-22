@@ -80,3 +80,11 @@ test('apply does not inherit ambient tokens into third-party subprocesses', asyn
   const f = await fixture(t); const r = await runCommand([process.execPath, '-e', 'if(process.env.HOT_PICK_SECRET_TEST)process.exit(1)'], f.dir);
   assert.equal(r.exit_code, 0);
 });
+
+test('repository decision packets bound previews and expose real source paths before expanded evidence',async t=>{
+ const f=await fixture(t);f.state.files={'README.md':'# Project\n'+ 'Documented public feature\n'.repeat(800),'README.rst':'Duplicated alternative docs','LICENSE':'MIT\n'+'License conditions\n'.repeat(100),'package.json':JSON.stringify({name:'example',dependencies:{useful:'1.0.0'}}),'src/nested/entry.py':'def run(): pass\n'};
+ const c=new OSS({cache:f.dir,fetch:f.fetch});const packet=await c.repository('example/design');
+ assert.equal(packet.view,'decision_packet');assert.ok(packet.relevant_paths.includes('src/nested/entry.py'));assert.ok(packet.source_roots.includes('src'));assert.ok(packet.evidence.find(e=>e.path==='README.md').truncated);assert.ok(!packet.evidence.some(e=>e.path==='README.rst'));assert.ok(JSON.stringify(packet).length<8000);
+ const full=await c.repository('example/design',{details:true});assert.equal(full.view,'expanded_evidence');assert.ok(full.evidence.some(e=>e.path==='README.rst'));assert.ok(JSON.stringify(full).length>JSON.stringify(packet).length);
+ const text=await c.readSource('example/design','README.md',A,true);assert.equal(text.text,f.state.files['README.md']);assert.equal(packet.evidence[0].blob_sha,full.evidence.find(e=>e.path===packet.evidence[0].path).blob_sha);
+});

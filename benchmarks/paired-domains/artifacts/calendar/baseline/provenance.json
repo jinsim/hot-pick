@@ -1,0 +1,8 @@
+{
+  "dependencies": [
+    {"name":"python-dateutil","repository":"https://github.com/dateutil/dateutil","version":"2.9.0.post0","license":"Apache-2.0 and BSD-3-Clause","application_reason":"rrule(WEEKLY) enumerates local calendar occurrences from the supplied start."},
+    {"name":"six","repository":"https://github.com/benjaminp/six","version":"1.17.0","license":"MIT","application_reason":"Provides compatibility imports used by dateutil.rrule."},
+    {"name":"tzdata","repository":"https://github.com/python/tzdata","version":"2026.2","source_version":"IANA 2026b","license":"Apache-2.0 (IANA time zone data is public domain)","application_reason":"Supplies the bundled TZif rules read by Python zoneinfo for local offsets and UTC conversion."}
+  ],
+  "installation":"Extracted PyPI wheels into vendor after verifying each SHA-256 against PyPI metadata. No installation scripts executed."
+}

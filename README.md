@@ -198,3 +198,6 @@ A catalog miss is not the end of discovery. `catalog-route --file task.json --di
 
 
 Independent multi-domain checks now cover DST recurrence, GeoJSON boundaries and HTML sanitization. Reviewed rejections and guidance-only matches can continue with `catalog-discover --trace TRACE_ID --file task.json`; earlier decisions stay linked to the applied library. Fresh caches automatically use the verified public index. See [the independent-session protocol, failures and actual outputs](benchmarks/multi-domain/README.html). The caller agent performs interpretation, integration and checking; the CLI alone does not autonomously implement tasks. GitHub repository Trending and per-skill installation counts remain distinct.
+
+
+Measured efficiency is task-dependent. In the [2026-11-29 paired comparison](docs/paired-domains-evaluation.html), all three standard integration tasks passed the same functional checks without hot-pick. The revised hot-pick workflow still took more total session time and reported more tokens than baseline. Bounded repository packets and progressive instructions reduce interface volume; they do not establish universal task-quality, latency or token superiority. Original negative results and adaptive retests are preserved.

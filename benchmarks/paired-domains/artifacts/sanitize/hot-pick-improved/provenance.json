@@ -1,0 +1,9 @@
+{
+  "name": "sanitize-html",
+  "repository": "https://github.com/apostrophecms/apostrophe",
+  "source_directory": "packages/sanitize-html",
+  "version": "2.18.2",
+  "license": "MIT",
+  "inspected_commit": "b2e65d5a08575486996530f55bea557bae36cba5",
+  "application_reason": "solution.cjs calls the installed npm package to parse HTML, filter elements and attributes, discard selected subtrees, validate decoded anchor attributes via a transform, and serialize escaped HTML."
+}

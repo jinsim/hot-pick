@@ -1,0 +1,9 @@
+{
+  "name": "sanitize-html",
+  "version": "2.18.2",
+  "repository": "https://github.com/apostrophecms/apostrophe",
+  "source_directory": "packages/sanitize-html",
+  "commit": "710a4e98a7406ab744a05eb4997911c6d6dd6acc",
+  "license": "MIT",
+  "application_reason": "The runner calls sanitize-html to parse untrusted fragments, discard configured subtrees, unwrap other disallowed elements, filter attributes and serialize escaped output. Its anchor transform validates decoded href values."
+}

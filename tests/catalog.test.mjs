@@ -77,9 +77,11 @@ test('compact routing saves one pinned evidence record across operations', async
   await assert.rejects(c.detail('../index.json',a.id),/TRACE_ID/);
   await assert.rejects(c.detail('b'.repeat(36),a.id),/trace not found/);
 
+  c.client.readSource=async()=>({repo:a.repo,commit:a.commit,blob_sha:a.blob_sha,text:a.instructions});
+  await c.open(compact.trace_id,a.id);
   const outcome = path.join(c.root,'outcome.json');
   await fs.writeFile(outcome, JSON.stringify({trace_id:compact.trace_id, decisions:[
-    {id:a.id, status:'used', reason:'Checked pinned source', artifacts:['index.html'], checks:['Focus test passed']}
+    {id:a.id, status:'used', reason:'Checked pinned source', artifacts:['index.html'], checks:['Focus test passed'], applications:[{instruction:'Use only with native buttons.',artifact:'index.html',change:'Use a native button',check:'Focus test passed'}]}
   ]}));
   assert.equal((await c.record(outcome)).recorded, true);
   assert.deepEqual((await c.detail(compact.trace_id,a.id)).candidate, detail);
@@ -169,7 +171,7 @@ test('reviewed false positives resume in one trace and outcome events preserve p
  const task={operations:[{intent:'geospatial boundaries',keywords:['point','boundary'],constraints:['holes'],discovery_queries:['geospatial engine']}]};const r=await c.route(task);
  c.client.discover=async()=>({candidates:[{repo:'geo/engine',license:'MIT'}]});
  await assert.rejects(c.resumeDiscovery(r.trace_id,task),/Review and reject/);
- const file=path.join(c.root,'event.json');await fs.writeFile(file,JSON.stringify({trace_id:r.trace_id,decisions:[{id:'ui',status:'rejected',reason:'UI boundary guidance cannot implement GeoJSON'}]}));await c.record(file);
+ const file=path.join(c.root,'event.json');await fs.writeFile(file,JSON.stringify({trace_id:r.trace_id,decisions:[{id:'ui',status:'rejected',reason:'UI guidance does not address GeoJSON geometry',assessment:{axis:'domain_mismatch',evidence:'point boundary keyboard'}}]}));await c.record(file);
  const resumed=await c.resumeDiscovery(r.trace_id,task);assert.equal(resumed.trace_id,r.trace_id);assert.equal(resumed.status,'discovery_candidates_only');assert.equal(resumed.operations[0].discovery.reason,'all_catalog_candidates_rejected');assert.equal(resumed.evidence,undefined);
  await fs.writeFile(file,JSON.stringify({trace_id:r.trace_id,decisions:[{id:'geo/engine',status:'used',source:{repo:'geo/engine',commit:'c'.repeat(40)},reason:'applied',artifacts:['result.json'],checks:['holes excluded']}]}));await c.record(file);
  const saved=JSON.parse(await fs.readFile(path.join(c.root,'traces',r.trace_id+'.json')));assert.deepEqual(saved.host_reported_outcome.decisions.map(d=>d.status),['rejected','used']);assert.ok(saved.evidence.ui);
@@ -184,4 +186,43 @@ test('implementation follow-up keeps useful guidance and verifies licenses class
  event.decisions[0].license_review={license:'BSD-3-Clause',evidence:'https://github.com/x/library/blob/'+ 'c'.repeat(40)+'/LICENCE'};await fs.writeFile(file,JSON.stringify(event));assert.equal((await c.record(file)).recorded,true);
  // Query refinement retains provenance of previously discovered candidates, without flooding response.
  task.operations[0].discovery_queries=['another public query'];c.client.discover=async()=>({candidates:[{repo:'new/lib',license:'MIT'}]});await c.resumeDiscovery(r.trace_id,task);assert.equal((await c.record(file)).recorded,true);
+});
+
+test('skills and implementation needs coexist without rejecting useful guidance',async t=>{
+ const c=await fixture(t);await c.publish({cards:{guide:card('guide','description: accessibility keyboard focus')},trends:{}});
+ const task={operations:[{intent:'Accessible widget',keywords:['keyboard','focus'],guidance_need:{gap:'Interaction and keyboard decisions',expected_change:'Native semantics and verified focus'},implementation_required:true,discovery_queries:['accessible widget library']}]};
+ const r=await c.route(task);c.client.discover=async()=>({candidates:[{repo:'ui/widget',license:'MIT'}]});await c.discoverMissing(r,task);
+ assert.equal(r.operations[0].candidates[0].kind,'skill_guidance');assert.equal(r.operations[0].discovery.reason,'implementation_required');assert.equal(r.operations[0].candidates[0].id,'guide');assert.equal(r.operations[0].guidance_need.gap,task.operations[0].guidance_need.gap);
+ const candidate=JSON.parse(await fs.readFile(path.join(c.root,'traces',r.trace_id+'.json'))).evidence.guide;
+ c.client.readSource=async()=>({commit:candidate.commit,blob_sha:candidate.blob_sha,text:'Use native buttons.'});await c.open(r.trace_id,'guide');
+ const file=path.join(c.root,'both.json');await fs.writeFile(file,JSON.stringify({trace_id:r.trace_id,decisions:[{id:'guide',status:'used',reason:'Keyboard guidance',artifacts:['page.html'],checks:['Keyboard passed'],applications:[{instruction:'Use native buttons.',artifact:'page.html',change:'Native button semantics',check:'Keyboard passed'}]},{id:'ui/widget',status:'used',reason:'Runtime widget',source:{repo:'ui/widget',commit:'c'.repeat(40)},artifacts:['page.html'],checks:['Keyboard passed']}]}));
+ const outcome=await c.record(file);assert.equal(outcome.contributions.skills.length,1);assert.equal(outcome.contributions.projects.length,1);
+ const resumed=await c.resumeDiscovery(r.trace_id,task);assert.equal(resumed.instruction_reads,undefined);assert.equal(resumed.host_reported_outcome,undefined);assert.equal(resumed.contributions,undefined);assert.equal(JSON.stringify(resumed).includes('Use native buttons.'),false);
+ await assert.rejects(c.resumeDiscovery(r.trace_id,{operations:[{...task.operations[0],guidance_need:{gap:'different',expected_change:'different'}}]}),/preserve/);
+ for(const bad of [{guidance_need:{}},{guidance_need:{gap:'x',expected_change:''}},{implementation_required:'yes'}])await assert.rejects(c.route({operations:[{intent:'x',keywords:['focus'],...bad}]}));
+});
+test('opened skill pins and literal application mappings are required; summaries distinguish libraries and skills',async t=>{
+ const c=await fixture(t),a={...card('guide','description: keyboard focus\nUse native buttons.'),skill_path:'SKILL.md'};await c.publish({cards:{guide:a},trends:{'https://github.com/trending?since=weekly':{checked_at:'2026-12-01T00:00:00Z',repositories:[{repo:a.repo,since:'weekly',rank:3}]}}});
+ const r=await c.route({operations:[{intent:'Fix keyboard access',keywords:['keyboard','focus']}]});let reads=0;
+ c.client.readSource=async()=>{reads++;return {repo:a.repo,commit:a.commit,blob_sha:a.blob_sha,text:a.instructions};};
+ const file=path.join(c.root,'outcome.json'),event={trace_id:r.trace_id,decisions:[{id:'guide',status:'used',reason:'Use native semantics',artifacts:['page.html'],checks:['Keyboard passed']}]};
+ const write=()=>fs.writeFile(file,JSON.stringify(event));await write();await assert.rejects(c.record(file),/catalog-open/);
+ await c.open(r.trace_id,'guide');await c.open(r.trace_id,'guide');assert.equal(reads,1);await assert.rejects(c.record(file),/applications/);
+ const d=event.decisions[0];d.applications=[{instruction:'Invented instruction',artifact:'page.html',change:'Native button',check:'Keyboard passed'}];await write();await assert.rejects(c.record(file),/literal quote/);
+ d.applications[0].instruction='Use native buttons.';d.applications[0].artifact='unlisted.html';await write();await assert.rejects(c.record(file),/recorded artifact/);
+ d.applications[0].artifact='page.html';await write();const out=await c.record(file);assert.equal(out.contributions.skills[0].application_count,1);assert.equal(out.contributions.skills[0].trending[0].rank,3);assert.equal(out.contributions.skills[0].applications,undefined);assert.equal(out.contributions.projects.length,0);
+ const tracePath=path.join(c.root,'traces',r.trace_id+'.json'),saved=JSON.parse(await fs.readFile(tracePath));saved.instruction_reads.guide.text+=' corrupted';await fs.writeFile(tracePath,JSON.stringify(saved));await assert.rejects(c.record(file),/checksum/);
+});
+test('guidance cannot be rejected solely for missing runtime; unhelpfulness needs source review',async t=>{
+ const c=await fixture(t),a={...card('guide','description: security hardening\nUse an allowlist.'),skill_path:'SKILL.md'};await c.publish({cards:{guide:a},trends:{}});
+ const r=await c.route({operations:[{intent:'Safe input',keywords:['security','hardening']}]});const file=path.join(c.root,'event.json'),d={id:'guide',status:'rejected',reason:'Does not ship a sanitizer',assessment:{axis:'missing_runtime',evidence:'security hardening'}};
+ const write=()=>fs.writeFile(file,JSON.stringify({trace_id:r.trace_id,decisions:[d]}));await write();await assert.rejects(c.record(file),/not a guidance rejection axis/);
+ d.assessment={axis:'guidance_not_helpful',evidence:'Use an allowlist.'};await write();await assert.rejects(c.record(file),/Read pinned/);
+ c.client.readSource=async()=>({commit:a.commit,blob_sha:a.blob_sha,text:a.instructions});await c.open(r.trace_id,'guide');d.reason='The requested policy already fully specifies the allowlist and checks';await write();assert.equal((await c.record(file)).recorded,true);
+});
+test('catalog-open rejects mismatched blobs and preserves old trace compatibility',async t=>{
+ const c=await fixture(t),a={...card('guide','description: keyboard focus'),skill_path:'SKILL.md'};await c.publish({cards:{guide:a},trends:{}});const r=await c.route({operations:[{intent:'Focus',keywords:['keyboard','focus']}]});
+ c.client.readSource=async()=>({commit:a.commit,blob_sha:'c'.repeat(40),text:a.instructions});await assert.rejects(c.open(r.trace_id,'guide'),/pin mismatch/);
+ const p=path.join(c.root,'traces',r.trace_id+'.json'),saved=JSON.parse(await fs.readFile(p));delete saved.selection_schema;await fs.writeFile(p,JSON.stringify(saved));
+ const file=path.join(c.root,'event.json');await fs.writeFile(file,JSON.stringify({trace_id:r.trace_id,decisions:[{id:'guide',status:'used',reason:'Legacy caller',artifacts:['file'],checks:['check']}]}));const old=await c.record(file);assert.equal(old.contributions.skills[0].instruction_mapping_verified,false);
 });

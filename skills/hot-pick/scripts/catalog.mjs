@@ -1,3 +1,4 @@
+import {guidanceNeed,verifySkillDecision,contributionSummary} from './guidance.mjs';
 import {directDecision} from './task-decision.mjs';
 import {skillDescription} from './frontmatter-description.mjs';
 import {validateIndex,hash} from './catalog-index.mjs';
@@ -154,6 +155,7 @@ export class Catalog {
     const shortlist = new Map();
     const operations=task.operations.map(op=>{
       if(typeof op.intent!=='string'||!Array.isArray(op.keywords)||!op.keywords.length) throw Error('Each operation needs intent and keywords');
+      const need=guidanceNeed(op);
       const query=[...new Set(words(op.keywords.join(' ')))];
       for(const key of ['required_keywords','exclude_repos']) if(op[key]!==undefined && (!Array.isArray(op[key]) || op[key].some(x=>typeof x!=='string'||!x.trim()))) throw Error(`${key} must be an array of nonempty strings`);
       const required=[...new Set(words((op.required_keywords||[]).join(' ')))];
@@ -182,7 +184,7 @@ export class Catalog {
           });
           const description = String(c.profile.description || '').replace(/\s+/g,' ').trim();
           const characters = [...description];
-          const summary = {id:c.id, name:c.name, commit:c.commit, license:c.license, ready:c.ready};
+          const summary = {id:c.id, kind:'skill_guidance', name:c.name, commit:c.commit, license:c.license, ready:c.ready};
           if (description) summary.description = characters.slice(0,240).join('');
           if (characters.length > 240 || c.description_truncated) summary.description_truncated = true;
           if (c.profile.semantic_review && c.profile.semantic_review.blob_sha === c.blob_sha) summary.reviewed = true;
@@ -195,10 +197,10 @@ export class Catalog {
         }
         return {...shortlist.get(c.id), ...match};
       });
-      return {intent:op.intent,keywords:op.keywords,constraints:op.constraints || [],candidates,...(!candidates.length?{diagnostic:{reason:!cards.length?'empty_catalog':missingRequired.length?'required_terms_absent':'no_eligible_match',missing_required_terms:missingRequired,catalog_cards:cards.length,next_action:'Inspect coverage; use explicit public discovery_queries with --discover. Do not relax required filters silently.'}}:{}),...((required.length||excluded.size||coverage||maxPerRepo!==3)?{filters:{required_keywords:required,exclude_repos:[...excluded],min_coverage:coverage,max_per_repo:maxPerRepo},eligible_candidates:ranked.length}:{})};
+      return {intent:op.intent,keywords:op.keywords,...(need?{guidance_need:need}:{}),...(op.implementation_required!==undefined?{implementation_required:op.implementation_required}:{}),constraints:op.constraints || [],candidates,...(!candidates.length?{diagnostic:{reason:!cards.length?'empty_catalog':missingRequired.length?'required_terms_absent':'no_eligible_match',missing_required_terms:missingRequired,catalog_cards:cards.length,next_action:'Inspect coverage; use explicit public discovery_queries with --discover. Do not relax required filters silently.'}}:{}),...((required.length||excluded.size||coverage||maxPerRepo!==3)?{filters:{required_keywords:required,exclude_repos:[...excluded],min_coverage:coverage,max_per_repo:maxPerRepo},eligible_candidates:ranked.length}:{})};
     });
     const status = !cards.length ? 'empty_catalog' : evidence.size ? 'candidates_only' : 'no_matches';
-    const result={schema:1,trace_id:crypto.randomUUID(),created_at:new Date().toISOString(),catalog_updated_at:state.updated_at || null,status,catalog_origin:origin,operations,
+    const result={schema:1,selection_schema:2,selection_contract:'Skills supply guidance, not necessarily runtime code. Reject by fit, not missing implementation. Open selected source; map instructions to artifact changes and checks.',trace_id:crypto.randomUUID(),created_at:new Date().toISOString(),catalog_updated_at:state.updated_at || null,status,catalog_origin:origin,operations,
       requests:this.client.stats.requests,warnings:this.client.warnings,elapsed_ms:performance.now()-start};
     await save(path.join(this.root,'traces',result.trace_id+'.json'), {...result,evidence:Object.fromEntries(evidence)});
     if (!details) return result;
@@ -214,7 +216,7 @@ export class Catalog {
       const reason=task.operations[i].discovery_reason;
       if(reason!==undefined&&(typeof reason!=='string'||!reason.trim()||reason.length>1000))throw Error('discovery_reason must be a concise nonempty caller explanation');
       const allRejected=op.candidates.length>0&&op.candidates.every(c=>rejected.has(c.id));
-      return {op,queries:task.operations[i].discovery_queries,reason:reason||(!op.candidates.length?'catalog_miss':allRejected?'all_catalog_candidates_rejected':null)};
+      return {op,queries:task.operations[i].discovery_queries,reason:reason||(op.implementation_required?'implementation_required':null)||(!op.candidates.length?'catalog_miss':allRejected?'all_catalog_candidates_rejected':null)};
     }).filter(x=>x.reason);
     if(options.resume&&!pending.length)throw Error('Review and reject unsuitable candidates, or provide discovery_reason for additional implementation discovery');
     for(const {queries} of pending) if(queries!==undefined&&(!Array.isArray(queries)||queries.length>2||queries.some(q=>typeof q!=='string'||!q.trim()||q.length>200)))throw Error('discovery_queries needs at most two public strings of 1–200 characters');
@@ -239,17 +241,30 @@ export class Catalog {
     const discoveryEvidence={...trace?.discovery_evidence};
     for(const {op} of pending)for(const candidate of op.discovery.candidates)discoveryEvidence[candidate.id]=candidate;
     await save(file,{...trace,...result,discovery_evidence:discoveryEvidence});
-    return result;
+    const {host_reported_outcome,...packet}=result;return packet;
   }
   async resumeDiscovery(id, task, options={}) {
     if(!traceID.test(id||''))throw Error('Provide --trace TRACE_ID');
     const saved=await load(path.join(this.root,'traces',id+'.json'),null);
     if(!saved)throw Error('Catalog trace not found');
     if(saved.status==='direct_work')throw Error('Direct work has no discovery scope; route a new task');
-    const scope=op=>({intent:op.intent,keywords:op.keywords,constraints:op.constraints||[],required_keywords:words((op.required_keywords||op.filters?.required_keywords||[]).join(' ')),exclude_repos:(op.exclude_repos||op.filters?.exclude_repos||[]).map(r=>r.toLowerCase()),min_coverage:op.min_coverage??op.filters?.min_coverage??0,max_per_repo:op.max_per_repo??op.filters?.max_per_repo??3});
+    const scope=op=>({intent:op.intent,keywords:op.keywords,guidance_need:guidanceNeed(op),implementation_required:op.implementation_required,constraints:op.constraints||[],required_keywords:words((op.required_keywords||op.filters?.required_keywords||[]).join(' ')),exclude_repos:(op.exclude_repos||op.filters?.exclude_repos||[]).map(r=>r.toLowerCase()),min_coverage:op.min_coverage??op.filters?.min_coverage??0,max_per_repo:op.max_per_repo??op.filters?.max_per_repo??3});
     if(!Array.isArray(task?.operations)||task.operations.length!==saved.operations.length||task.operations.some((op,i)=>!saved.operations[i].keywords||JSON.stringify(scope(op))!==JSON.stringify(scope(saved.operations[i]))))throw Error('Resume must preserve original intent, keywords, constraints and filters; only discovery queries/reasons may change');
-    const {evidence,discovery_evidence,...result}=saved;
+    const {evidence,discovery_evidence,instruction_reads,contributions,...result}=saved;
     return this.discoverMissing(result,task,{...options,resume:true});
+  }
+  async open(id, candidateID) {
+    if(!traceID.test(id||'')||!candidateID)throw Error('Provide --trace TRACE_ID and a skill candidate ID');
+    const file=path.join(this.root,'traces',id+'.json'),trace=await load(file,null);
+    const c=trace?.evidence?.[candidateID];
+    if(!c)throw Error('Skill candidate not found in this trace');
+    const cached=trace.instruction_reads?.[candidateID];
+    if(cached&&cached.commit===c.commit&&cached.blob_sha===c.blob_sha&&digest(cached.text)===cached.sha256)return {trace_id:id,id:candidateID,source:c.source,commit:c.commit,blob_sha:c.blob_sha,text:cached.text,cached:true};
+    const source=await this.client.readSource(c.repo,c.path,c.commit,true);
+    if(source.blob_sha!==c.blob_sha||source.commit!==c.commit||source.truncated)throw Error('Skill source pin mismatch or incomplete instructions');
+    const read={commit:source.commit,blob_sha:source.blob_sha,text:source.text,sha256:digest(source.text),opened_at:new Date().toISOString()};
+    trace.instruction_reads={...trace.instruction_reads,[candidateID]:read};await save(file,trace);
+    return {trace_id:id,id:candidateID,source:c.source,commit:c.commit,blob_sha:c.blob_sha,text:source.text,cached:false};
   }
   async detail(trace, ...ids) {
     if (!traceID.test(trace || '') || !ids.length || ids.some(id => !id)) {
@@ -293,9 +308,10 @@ export class Catalog {
     for(const d of event.decisions) if(!ids.has(d.id)||!['used','rejected'].includes(d.status)||typeof d.reason!=='string'||(d.status==='used'&&(!d.artifacts?.length||!d.checks?.length))) throw Error('Each decision needs candidate id, status, reason; used needs artifacts and checks');
     for(const d of event.decisions)if(d.status==='used'&&discovered.has(d.id)&&(!/^[a-f0-9]{40}$/.test(d.source?.commit||'')||d.source?.repo!==d.id))throw Error('Used discovery candidates require inspected source.repo and full source.commit pin');
     for(const d of event.decisions)if(d.status==='used'&&discoveryCards.get(d.id)?.license_review_required&&(!d.license_review||typeof d.license_review.license!=='string'||!d.license_review.license.trim()||['NOASSERTION','UNKNOWN'].includes(d.license_review.license)||typeof d.license_review.evidence!=='string'||!d.license_review.evidence.startsWith(`https://github.com/${d.id}/blob/${d.source.commit}/`)))throw Error('Unclassified GitHub license requires a caller license_review with license and pinned source evidence URL');
+    if(trace.selection_schema>=2)for(const d of event.decisions)if(Object.hasOwn(trace.evidence||{},d.id)){const read=trace.instruction_reads?.[d.id];if(read&&digest(read.text)!==read.sha256)throw Error('Stored skill instruction checksum mismatch');verifySkillDecision(d,trace.evidence[d.id],read);}
     const decisions=new Map((trace.host_reported_outcome?.decisions||[]).map(d=>[d.id,d]));
     for(const d of event.decisions)decisions.set(d.id,d);
-    trace.host_reported_outcome={...event,recorded_at:new Date().toISOString(),decisions:[...decisions.values()]};await save(p,trace);return {trace_id:event.trace_id,recorded:true,trust:'Host-reported outcome; not independently executed by this command'};
+    trace.host_reported_outcome={...event,recorded_at:new Date().toISOString(),decisions:[...decisions.values()]};trace.contributions=contributionSummary(trace);await save(p,trace);return {trace_id:event.trace_id,recorded:true,contributions:contributionSummary(trace,{compact:true}),trust:'Host-reported outcome; not independently executed by this command'};
   }
 }
 export async function catalogCommand(command,args,opts) {
@@ -312,6 +328,7 @@ export async function catalogCommand(command,args,opts) {
     await save(path.join(c.root,'connection.json'),{url});
     return {catalog_url:url,configured:true,note:'Configuration saved locally. Reachability is checked on the first lookup.'};
   }
+  if(command==='catalog-open')return c.open(opts.trace,args[0]);
   if(command==='catalog-detail') return c.detail(opts.trace,...args);
   if(command==='catalog-discover')return c.resumeDiscovery(opts.trace,await load(opts.file,null),opts);
   if(command==='catalog-route') {

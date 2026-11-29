@@ -19,7 +19,7 @@ Run `catalog-route --file task.json` with up to 12 operations. Each operation re
 Use the same cache across these stages:
 
 1. `catalog-detail --trace TRACE_ID ID [ID ...]` reads the selected candidates from one local trace. It retains source excerpts with line numbers, any pinned semantic review and quotes, the pinned source URL, commit and blob SHA, license, popularity observations and local readiness if available. The trace retains the original evidence if the catalog refreshes and stores each shortlisted profile once alongside the task's intents and constraints. `catalog-route --details` expands every profile for clients that need the earlier inline format.
-2. After choosing a skill, `read owner/repo --ref FULL_SHA --file path/to/SKILL.md --text` emits the verified UTF-8 entrypoint without a JSON wrapper or preview cutoff. This loads one commit-pinned file within the existing 2 MiB file limit. Check the exit code. Add `--offline` to require a cached tree and blob. Choose supporting files from the entrypoint and use the same `read` command with their repository-relative paths.
+2. After choosing a skill, `catalog-open --trace TRACE_ID CANDIDATE_ID --text` emits the full pinned entrypoint and retains an instruction receipt on the original trace. For standalone reads, `read owner/repo --ref FULL_SHA --file path/to/SKILL.md --text` emits the verified UTF-8 entrypoint without a JSON wrapper or preview cutoff. This loads one commit-pinned file within the existing 2 MiB file limit. Check the exit code. Add `--offline` to require a cached tree and blob. Choose supporting files from the entrypoint and use the same `read` command with their repository-relative paths.
 3. If execution requires files on disk or a directory layout, use `prepare owner/repo --path path/to/SKILL.md --ref FULL_SHA` for the chosen skill and use its entrypoint. Prepare materializes a bundle. Add `--offline` when the bundle inputs are already cached.
 
 With one ID, detail returns `candidate` with the original profile. With multiple IDs, it returns `candidates` in request order with duplicate IDs removed. A batch fails if any ID is absent from the trace. In the batch's `indexed_excerpts` format, each profile's `excerpts` array stores `[line, text]` pairs. The five groups `situations`, `inputs`, `outputs`, `constraints` and `headings` list zero-based indices into that array. For example, `constraints: [2]` points to `excerpts[2]`. The semantic review retains its original structure.
@@ -27,7 +27,7 @@ With one ID, detail returns `candidate` with the original profile. With multiple
 After applying, `catalog-record --file outcome.json` attaches host-reported decisions, artifacts and checks to the trace:
 
 ```json
-{"trace_id":"UUID from route","decisions":[{"id":"candidate id","status":"used","reason":"Source guidance addresses keyboard focus without changing stack","artifacts":["src/button.css"],"checks":["Keyboard focus remains visible"]}]}
+{"trace_id":"UUID from route","decisions":[{"id":"candidate id","status":"used","reason":"Source guidance addresses keyboard focus without changing stack","artifacts":["src/button.css"],"checks":["Keyboard focus remains visible"],"applications":[{"instruction":"EXACT PASSAGE FROM THE OPENED SKILL","artifact":"src/button.css","change":"Concrete focus change","check":"Keyboard focus remains visible"}]}]}
 ```
 
 Use `rejected` with a reason for unsuitable candidates. Recording is not an independent test execution; use actual task checks or `apply` receipts as evidence. Traces contain sanitized intents and local artifact paths, remain private locally, and are never sent as telemetry. Operators control retention by deleting old trace files. `catalog-status` reports coverage/readiness and the latest errors.
@@ -76,7 +76,7 @@ Descriptions now decode common folded/literal/quoted frontmatter scalars. Collec
 
 ### Missing coverage and general open-source fallback
 
-Use `catalog-route --file task.json --discover` with caller-authored `discovery_queries` on each operation. Each operation permits two queries; a task permits four distinct queries. Only operations without catalog candidates are searched. Duplicate queries share one cached GitHub/weekly-Trending discovery. Private intent and constraints are never converted into remote queries by the CLI. Without explicit public queries the operation returns `needs_public_queries`. Without `--discover`, routing remains local after catalog synchronization.
+Use `catalog-route --file task.json --discover` with caller-authored `discovery_queries` on each operation. Each operation permits two queries; a task permits four distinct queries. Operations without catalog candidates, with `implementation_required: true`, or with an explicit `discovery_reason` are searched. Duplicate queries share one cached GitHub/weekly-Trending discovery. Private intent and constraints are never converted into remote queries by the CLI. Without explicit public queries the operation returns `needs_public_queries`. Without `--discover`, routing remains local after catalog synchronization.
 
 ```json
 {"operations":[{"intent":"Compare explicit IPA features","keywords":["phoneme"],"required_keywords":["phoneme"],"discovery_queries":["phonological features"]}]}
@@ -94,3 +94,20 @@ Fallback output and the original shortlist share one local trace. Use `repo`/`re
 Keep the original operation count, intents, keywords, constraints and filters. Modify only `discovery_queries` and `discovery_reason` for follow-up. This prevents a new task from overwriting an old scope while allowing a weak public query to be corrected. The same two-query-per-operation/four-query-per-attempt limits apply. Previous discovery evidence remains available for outcome recording after later query refinement. Returned packets omit the full stored catalog evidence; detailed source reads remain progressive. Each query attempt retains dated metrics. Outcome records merge by candidate ID instead of erasing earlier rejections or useful guidance.
 
 A returned candidate is only a lead. The calling agent reads source, judges fit, writes a local application plan, runs checks and records the outcome. The CLI alone does not synthesize application code, infer arbitrary intent, or autonomously execute downloaded instructions. New agent sessions must load this updated skill; already-loaded old instructions may need reloading.
+
+
+### Guidance is a separate contribution (selection schema 2)
+
+New route traces use selection_schema 2. Catalog entries are labeled skill_guidance. Declare `guidance_need: {gap, expected_change}` to explain the missing judgment, using concise task-specific evidence rather than an implementation checklist that already supplies the entire answer. `implementation_required: true` requests general GitHub discovery alongside the existing guidance shortlist; it does not discard useful guidance. These fields are part of the immutable resume scope. Ordinary tasks without a useful guidance gap may still proceed without a skill; do not force a Trending match.
+
+Use `catalog-open --trace TRACE ID --text` for the chosen skill. It fetches the complete pinned SKILL.md, checks its blob pin, and stores a private instruction receipt. Reopening the same source reuses the receipt without HTTP; resume output never repeats stored full instructions. Supporting-source reads remain explicit. This records source access, not proof of what an agent understood.
+
+For rejected skill candidates, supply `assessment: {axis, evidence}`. Axis is domain_mismatch, stack_mismatch, constraint_conflict, license, already_covered or guidance_not_helpful. Evidence must be a literal passage from the candidate description or opened instructions. Judging guidance redundant/unhelpful requires an opened source. There is no missing_runtime rejection axis: runnable implementation and professional guidance are distinct roles. Semantic relevance remains caller-owned; a valid schema cannot prove a judgment correct.
+
+Used skills require 1–8 `applications` mappings, each with `instruction` (literal opened-source quote), `artifact`, `change` and `check`. Artifact/check must also occur in the decision's existing arrays. Example:
+
+```json
+{"trace_id":"TRACE","decisions":[{"id":"owner/project:path/SKILL.md","status":"used","reason":"The instruction addresses the declared interaction gap","artifacts":["page.html"],"checks":["Keyboard behavior verified"],"applications":[{"instruction":"EXACT PASSAGE FROM OPENED SOURCE","artifact":"page.html","change":"Concrete implementation change","check":"Keyboard behavior verified"}]}]}
+```
+
+The record response stays compact: skill/project lists, source pins, mapping counts and dated Trending evidence. Complete mappings stay local. These are literal-source/reference checks and host-reported effects, not an automatic quality assessment or executed-check attestation. Old traces remain readable and writable without retrospective enforcement, but their instruction_mapping_verified flag remains false. No internal LLM, telemetry upload or paid operator service is introduced.

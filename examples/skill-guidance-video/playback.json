@@ -1,0 +1,19 @@
+{
+  "browser": "158.0.8127.37",
+  "before": {
+    "ended": true,
+    "error": null,
+    "duration": 1,
+    "width": 0,
+    "height": 0,
+    "decoded_frames": 0
+  },
+  "after": {
+    "ended": true,
+    "error": null,
+    "duration": 1,
+    "width": 160,
+    "height": 90,
+    "decoded_frames": 24
+  }
+}

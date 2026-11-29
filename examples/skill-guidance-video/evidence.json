@@ -1,0 +1,169 @@
+{
+  "actual_started_at": "2026-12-01T21:42:49.978Z",
+  "actual_finished_at": "2026-12-01T21:42:52.200Z",
+  "catalog_updated_at": "2026-12-01T21:31:20.576Z",
+  "skill": {
+    "id": "kajisho5/ffmpeg-skill:SKILL.md",
+    "repo": "kajisho5/ffmpeg-skill",
+    "commit": "e710a9a822c13cba25374fc2529f2322eeab501b",
+    "blob_sha": "f95299b2a786d5c220866e187cefabf1bd101dee",
+    "path": "SKILL.md",
+    "source": "https://github.com/kajisho5/ffmpeg-skill/blob/e710a9a822c13cba25374fc2529f2322eeab501b/SKILL.md",
+    "license": "MIT",
+    "trending": [
+      {
+        "repo": "kajisho5/ffmpeg-skill",
+        "rank": 15,
+        "since": "weekly",
+        "language_filter": null,
+        "period_stars": 2904,
+        "total_stars": 13349,
+        "source": "https://github.com/trending?since=weekly",
+        "checked_at": "2026-12-01T21:31:03.683Z"
+      },
+      {
+        "repo": "kajisho5/ffmpeg-skill",
+        "rank": 18,
+        "since": "monthly",
+        "language_filter": null,
+        "period_stars": 8776,
+        "total_stars": 13349,
+        "source": "https://github.com/trending?since=monthly",
+        "checked_at": "2026-12-01T21:31:05.467Z"
+      }
+    ]
+  },
+  "applications": [
+    {
+      "instruction": "plan from real numbers, never assumptions.",
+      "artifact": "examples/skill-guidance-video/work/web.mp4",
+      "change": "Probe the actual FFV1/PCM source before selecting an H.264/AAC export without resizing",
+      "check": "Independent 10 metadata and layout checks passed"
+    },
+    {
+      "instruction": "**Plan with `--dry-run --json`, then run.**",
+      "artifact": "examples/skill-guidance-video/work/web.mp4",
+      "change": "Run the pinned export script in dry-run mode and assert no output before actual encoding",
+      "check": "Dry-run wrote no output"
+    },
+    {
+      "instruction": "never overwrite a source;",
+      "artifact": "examples/skill-guidance-video/work/web.mp4",
+      "change": "Write a separate MP4 and verify that the original source SHA-256 is unchanged",
+      "check": "Original SHA unchanged"
+    },
+    {
+      "instruction": "exit 0 and the requested numbers",
+      "artifact": "examples/skill-guidance-video/verification.json",
+      "change": "Independently inspect streams, duration and faststart layout rather than treating process exit or producer status as sufficient",
+      "check": "Independent 10 metadata and layout checks passed"
+    }
+  ],
+  "recorded_contributions": {
+    "skills": [
+      {
+        "id": "kajisho5/ffmpeg-skill:SKILL.md",
+        "repo": "kajisho5/ffmpeg-skill",
+        "commit": "e710a9a822c13cba25374fc2529f2322eeab501b",
+        "source": "https://github.com/kajisho5/ffmpeg-skill/blob/e710a9a822c13cba25374fc2529f2322eeab501b/SKILL.md",
+        "application_count": 4,
+        "source_opened": true,
+        "instruction_mapping_verified": true,
+        "trending": [
+          {
+            "repo": "kajisho5/ffmpeg-skill",
+            "rank": 15,
+            "since": "weekly",
+            "language_filter": null,
+            "period_stars": 2904,
+            "total_stars": 13349,
+            "source": "https://github.com/trending?since=weekly",
+            "checked_at": "2026-12-01T21:31:03.683Z"
+          },
+          {
+            "repo": "kajisho5/ffmpeg-skill",
+            "rank": 18,
+            "since": "monthly",
+            "language_filter": null,
+            "period_stars": 8776,
+            "total_stars": 13349,
+            "source": "https://github.com/trending?since=monthly",
+            "checked_at": "2026-12-01T21:31:05.467Z"
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "trust": "Source quotes and artifact/check references are validated for new traces; effects are host-reported. Repository Trending is not individual skill usage."
+  },
+  "execution": {
+    "status": "checks_passed",
+    "plan_sha256": "38ee2edb8ca5a9880b72a6a867943d9a85d94223d39045d3ed71f2dc87a5173a",
+    "steps": [
+      {
+        "name": "Follow skill probe, dry-run, export and check workflow",
+        "exit_code": 0
+      }
+    ],
+    "checks": [
+      {
+        "name": "Independent stream, timing, source-hash and MP4 layout checks",
+        "exit_code": 0,
+        "stdout": "{\"passed\": 10, \"failed\": 0}\n"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "work/web.mp4",
+        "bytes": 42312,
+        "sha256": "41745d6ef8a3814ab571a0819c1cc0d523e1c2429255ffae1b626ef863b79718"
+      },
+      {
+        "path": "verification.json",
+        "bytes": 668,
+        "sha256": "cdc09a870feda37784dd754eb04818a9ba1f772fd3f4bd1f0186d75d7b90a8ae"
+      }
+    ]
+  },
+  "independent_playback": {
+    "browser": "158.0.8127.37",
+    "before": {
+      "ended": true,
+      "error": null,
+      "duration": 1,
+      "width": 0,
+      "height": 0,
+      "decoded_frames": 0
+    },
+    "after": {
+      "ended": true,
+      "error": null,
+      "duration": 1,
+      "width": 160,
+      "height": 90,
+      "decoded_frames": 24
+    }
+  },
+  "producer_limits": {
+    "verified": false,
+    "unverified": [
+      "picture_content"
+    ],
+    "notes": [
+      "loudness -21.8 LUFS / -17.7 dBTP is outside youtube's -14 LUFS / -1 dBTP; run loudness.py -I -14 --tp -1 on this file, or export with --normalize"
+    ]
+  },
+  "retained_failures": [
+    {
+      "stage": "initial_adapter",
+      "cause": "Passed cpu as a value to the boolean --hw option; corrected to --no-hw after the CLI rejected it."
+    },
+    {
+      "stage": "adapter_verification",
+      "cause": "Incorrectly required producer verified=true; retained false and warnings, checked requested codec/streams/decode conditions and ran an independent verifier instead. No all-picture or platform-compliance claim."
+    }
+  ],
+  "additional_independent_llm_sessions": 0,
+  "qualification": "One task application, not an unaided-agent comparison, token/time gain, all-browser guarantee or automated semantic attestation. Both before/after playback observations are preserved; no assumption that the input was unplayable.",
+  "playback_sha256": "6bf56a75e671ea0705eb1690fda474b6c22be4cde3ebadb913f960abfbbdb39d"
+}

@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "input_requires_conversion": true,
+    "h264_video": true,
+    "yuv420p_pixels": true,
+    "aac_audio": true,
+    "audio_48khz": true,
+    "frame_preserved": true,
+    "duration_preserved": true,
+    "av_timestamp_alignment": true,
+    "source_preserved": true,
+    "faststart": true
+  },
+  "video": {
+    "codec_name": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 160,
+    "height": 90
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000"
+  },
+  "duration": 1.0,
+  "mp4_box_order": [
+    "ftyp",
+    "moov",
+    "free",
+    "mdat"
+  ],
+  "scope": "Metadata/timestamp checks, not perceptual sync or all-browser certification."
+}

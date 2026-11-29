@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finding a missing Blender skill and using it</title>
+<style>body{max-width:56rem;margin:3rem auto;padding:0 1rem;font:16px/1.6 system-ui}code{overflow-wrap:anywhere}</style></head>
+<body><main>
+<h1>Finding a missing Blender skill and using it</h1>
+<p>The task was to make a low-poly cottage from an existing illustration, replace the model on an existing Three.js page, and compare both models at the same camera and lighting. The first attempt searched for a web renderer and camera guidance. The specialist Blender skill was absent from that catalog snapshot and neither GitHub query covered asset authoring.</p>
+<p>The <a href="task.json">replay task</a> gives each operation a distinct output and scope. The model operation needs direct evidence of Blender, modeling, and reference-led work. The web operation needs scene or camera guidance and reuses the existing engine. When 105 broader catalog hits failed the model scope, the CLI queried GitHub for that operation alone. The first result was <code>majidmanzarpour/blender-game-skills</code> with 231 stars and no observed weekly Trending rank. The web operation matched <code>threejs-world-generation</code> in the catalog. Its old repository URL could not be read during the replay, so its previously verified matching tree and blob were reused.</p>
+<p><code>catalog-open</code> pinned the newly discovered Blender skill before it was used. <code>apply</code> replayed the host-authored cottage recipe in a fresh working directory. The pinned repository supplied the Blender render, validation, export and round-trip scripts. The resulting GLB contained 8,336 triangles and reimported successfully. The mesh check reported three coincident-vertex warnings at joints. Chrome loaded the exact exported bytes, captured both cottages at identical camera settings in daylight and dusk, and passed mobile keyboard navigation. Both skills were recorded with source-to-artifact mappings.</p>
+<p><a href="evidence.json">Dated selection, execution receipt and artifact hashes</a> · <a href="../../skills/hot-pick/references/catalog.md">CLI and trace format</a></p>
+<p>This is a replay of one task with an existing, human-reviewable model recipe. The caller wrote the operation descriptions and application plan. The repository includes the routing input and evidence only. The illustration and page assets are outside this example.</p>
+</main></body></html>

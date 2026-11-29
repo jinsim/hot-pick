@@ -226,3 +226,66 @@ test('catalog-open rejects mismatched blobs and preserves old trace compatibilit
  const p=path.join(c.root,'traces',r.trace_id+'.json'),saved=JSON.parse(await fs.readFile(p));delete saved.selection_schema;await fs.writeFile(p,JSON.stringify(saved));
  const file=path.join(c.root,'event.json');await fs.writeFile(file,JSON.stringify({trace_id:r.trace_id,decisions:[{id:'guide',status:'used',reason:'Legacy caller',artifacts:['file'],checks:['check']}]}));const old=await c.record(file);assert.equal(old.contributions.skills[0].instruction_mapping_verified,false);
 });
+
+test('a broad web rendering hit does not suppress discovery for a separate model authoring operation', async t => {
+  const c = await fixture(t);
+  const viewer = card('web-glb', 'description: Load GLB models in a web renderer with a camera\n# Use Blender modeling references');
+  await c.publish({cards:{viewer},trends:{}});
+  const task = {operations:[
+    {intent:'Turn art into an editable 3D model',keywords:['blender','model','models','glb','camera'],
+      guidance_need:{gap:'Author the mesh',expected_change:'Editable model and GLB',required_signals:[['blender','bpy'],['model','modeling']]},
+      discovery_queries:['blender game skills in:name']},
+    {intent:'Verify integration at a fixed camera',keywords:['web','renderer','camera'],
+      guidance_need:{gap:'Load and compare the asset',expected_change:'Matched camera renders',required_signals:[['renderer','web'],['camera']]},
+      discovery_queries:['must not be searched']}
+  ]};
+  const routed=await c.route(task);
+  const queries=[];
+  c.client.discover=async query=>{queries.push(query);return {candidates:[{repo:'artist/model-skill',license:'MIT'}]}};
+  const result=await c.discoverMissing(routed,task);
+  assert.deepEqual(queries,['blender game skills in:name']);
+  assert.equal(result.operations[0].diagnostic.broader_matches,1);
+  assert.equal(result.operations[0].discovery.reason,'specialist_guidance_missing');
+  assert.equal(result.operations[0].discovery.candidates[0].repo,'artist/model-skill');
+  assert.equal(result.operations[1].candidates[0].id,'web-glb');
+  assert.equal(result.operations[1].discovery,undefined);
+  await assert.rejects(c.route({operations:[{...task.operations[0],guidance_need:{gap:'a',expected_change:'b',required_signals:[['two words']]}}]}),/required_signals/);
+  const changed=structuredClone(task);
+  changed.operations[0].guidance_need.required_signals[0]=['mesh'];
+  await assert.rejects(c.resumeDiscovery(routed.trace_id,changed),/preserve original/);
+});
+
+test('GitHub skill uses require registering the pinned entrypoint and recording literal applied instructions', async t => {
+  const c=await fixture(t), repo='artist/model-skill', ref='e'.repeat(40), file='skills/model/SKILL.md';
+  const task={operations:[{intent:'Model a cabin',keywords:['cabin'],discovery_queries:['modellng']}]};
+  const routed=await c.route(task);
+  c.client.discover=async()=>({candidates:[{repo,license:null}]});
+  await c.discoverMissing(routed,task);
+  await assert.rejects(c.open(routed.trace_id,'other/repo',{ref,file}),/not discovered/);
+  await assert.rejects(c.open(routed.trace_id,repo,{ref:'main',file}),/FULL_SHA/);
+  const instruction='Render a fixed-camera silhouette before detailed materials.';
+  let reads=0;
+  c.client.readSource=async()=>{reads++;return {repo,path:file,commit:ref,blob_sha:'f'.repeat(40),text:'---\nname: model\ndescription: Create Blender meshes.\n---\n'+instruction}};
+  const candidate=await c.open(routed.trace_id,repo,{ref,file});
+  assert.equal(candidate.id,`${repo}:${file}`);
+  assert.equal((await c.open(routed.trace_id,repo,{ref,file})).cached,true);
+  assert.equal(reads,1);
+
+  const outcome=path.join(c.root,'outcome.json');
+  const decision={id:candidate.id,status:'used',reason:'Create architectural definitions',artifacts:['scene.glb'],checks:['Roundtrip passed'],applications:[
+    {instruction,artifact:'scene.glb',change:'Reviewed the building silhouette first',check:'Roundtrip passed'}
+  ]};
+  const write=()=>fs.writeFile(outcome,JSON.stringify({trace_id:routed.trace_id,decisions:[decision]}));
+  await write();
+  await assert.rejects(c.record(outcome),/license_review/);
+  decision.license_review={license:'MIT',evidence:`https://github.com/${repo}/blob/${ref}/LICENSE`};
+  decision.applications[0].instruction='not in skill';
+  await write();
+  await assert.rejects(c.record(outcome),/literal quote/);
+  decision.applications[0].instruction=instruction;
+  await write();
+  const result=await c.record(outcome);
+  assert.equal(result.contributions.skills[0].origin,'github_discovery');
+  assert.equal(result.contributions.skills[0].application_count,1);
+  assert.equal(result.contributions.projects.length,0);
+});

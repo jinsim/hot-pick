@@ -1,4 +1,4 @@
-import {guidanceNeed,verifySkillDecision,contributionSummary} from './guidance.mjs';
+import {guidanceNeed,matchesGuidance,verifySkillDecision,contributionSummary} from './guidance.mjs';
 import {directDecision} from './task-decision.mjs';
 import {skillDescription} from './frontmatter-description.mjs';
 import {validateIndex,hash} from './catalog-index.mjs';
@@ -8,7 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {publicSnapshot,catalogURL} from './catalog-snapshot.mjs';
 import { OSS } from './oss.mjs';
-import { parseSource } from './core.mjs';
+import { parseSource, safePath } from './core.mjs';
 const digest = x => crypto.createHash('sha256').update(x).digest('hex');
 const words = s => String(s).toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
 const traceID = /^[a-f0-9-]{36}$/;
@@ -165,9 +165,15 @@ export class Catalog {
       const maxPerRepo=op.max_per_repo??3;
       if(!Number.isInteger(maxPerRepo)||maxPerRepo<1||maxPerRepo>3) throw Error('max_per_repo must be 1, 2 or 3');
       const missingRequired=required.filter(w=>!docs.some(d=>d.terms.includes(w)));
+      const signals=need?.required_signals;
+      let broaderMatches=0;
       const ranked=docs.flatMap(({c,terms})=>{
         if(c.license===null || c.license==='NOASSERTION' || excluded.has(c.repo.toLowerCase()) || required.some(w=>!terms.includes(w))) return [];
         const matches=query.filter(w=>terms.includes(w));if(matches.length < Math.min(2,query.length) || matches.length/query.length<coverage) return [];
+        if(signals&&!matchesGuidance(new Set(words(`${c.name} ${c.profile.description}`)),signals)){
+          broaderMatches++;
+          return [];
+        }
         const score=matches.reduce((s,w)=>s+Math.log(1+cards.length/(1+df.get(w))),0)/Math.sqrt(query.length);
         return [{card:c,matched_terms:matches,retrieval_score:score,popularity:popularity(c,state.trends,rankingNow)}];
       }).sort((a,b)=>b.retrieval_score-a.retrieval_score || b.popularity.score-a.popularity.score || a.card.id.localeCompare(b.card.id));
@@ -197,7 +203,13 @@ export class Catalog {
         }
         return {...shortlist.get(c.id), ...match};
       });
-      return {intent:op.intent,keywords:op.keywords,...(need?{guidance_need:need}:{}),...(op.implementation_required!==undefined?{implementation_required:op.implementation_required}:{}),constraints:op.constraints || [],candidates,...(!candidates.length?{diagnostic:{reason:!cards.length?'empty_catalog':missingRequired.length?'required_terms_absent':'no_eligible_match',missing_required_terms:missingRequired,catalog_cards:cards.length,next_action:'Inspect coverage; use explicit public discovery_queries with --discover. Do not relax required filters silently.'}}:{}),...((required.length||excluded.size||coverage||maxPerRepo!==3)?{filters:{required_keywords:required,exclude_repos:[...excluded],min_coverage:coverage,max_per_repo:maxPerRepo},eligible_candidates:ranked.length}:{})};
+      const diagnostic=candidates.length?undefined:{
+        reason:!cards.length?'empty_catalog':missingRequired.length?'required_terms_absent':broaderMatches?'specialist_guidance_missing':'no_eligible_match',
+        missing_required_terms:missingRequired,catalog_cards:cards.length,
+        ...(broaderMatches?{broader_matches:broaderMatches}:{}),
+        next_action:'Use explicit public discovery_queries with --discover to cover this operation.'
+      };
+      return {intent:op.intent,keywords:op.keywords,...(need?{guidance_need:need}:{}),...(op.implementation_required!==undefined?{implementation_required:op.implementation_required}:{}),constraints:op.constraints || [],candidates,...(diagnostic?{diagnostic}:{}),...((required.length||excluded.size||coverage||maxPerRepo!==3)?{filters:{required_keywords:required,exclude_repos:[...excluded],min_coverage:coverage,max_per_repo:maxPerRepo},eligible_candidates:ranked.length}:{})};
     });
     const status = !cards.length ? 'empty_catalog' : evidence.size ? 'candidates_only' : 'no_matches';
     const result={schema:1,selection_schema:2,selection_contract:'Skills supply guidance, not necessarily runtime code. Reject by fit, not missing implementation. Open selected source; map instructions to artifact changes and checks.',trace_id:crypto.randomUUID(),created_at:new Date().toISOString(),catalog_updated_at:state.updated_at || null,status,catalog_origin:origin,operations,
@@ -216,7 +228,8 @@ export class Catalog {
       const reason=task.operations[i].discovery_reason;
       if(reason!==undefined&&(typeof reason!=='string'||!reason.trim()||reason.length>1000))throw Error('discovery_reason must be a concise nonempty caller explanation');
       const allRejected=op.candidates.length>0&&op.candidates.every(c=>rejected.has(c.id));
-      return {op,queries:task.operations[i].discovery_queries,reason:reason||(op.implementation_required?'implementation_required':null)||(!op.candidates.length?'catalog_miss':allRejected?'all_catalog_candidates_rejected':null)};
+      const miss=op.diagnostic?.reason==='specialist_guidance_missing'?'specialist_guidance_missing':'catalog_miss';
+      return {op,queries:task.operations[i].discovery_queries,reason:reason||(!op.candidates.length?miss:allRejected?'all_catalog_candidates_rejected':op.implementation_required?'implementation_required':null)};
     }).filter(x=>x.reason);
     if(options.resume&&!pending.length)throw Error('Review and reject unsuitable candidates, or provide discovery_reason for additional implementation discovery');
     for(const {queries} of pending) if(queries!==undefined&&(!Array.isArray(queries)||queries.length>2||queries.some(q=>typeof q!=='string'||!q.trim()||q.length>200)))throw Error('discovery_queries needs at most two public strings of 1–200 characters');
@@ -229,7 +242,7 @@ export class Catalog {
     for(const {op,queries,reason} of pending){
       const searches=(queries||[]).map(q=>outcomes.get(q));
       const candidates=[...new Map(searches.flatMap(s=>s.candidates||[]).filter(c=>!(op.filters?.exclude_repos||[]).includes(c.repo.toLowerCase())).map(c=>[c.repo,{id:c.repo,...c,...(!c.license||c.license==='NOASSERTION'?{license_review_required:true}:{})}])).values()].slice(0,3);
-      op.discovery={reason,status:!queries?.length?'needs_public_queries':candidates.length?'inspection_required':'no_candidates',candidates,searches:searches.map(({candidates,...rest})=>rest),catalog_filters_relaxed:false,notice:'General GitHub candidates are unverified leads, not catalog matches. Inspect pinned source, language support, constraints and license; apply and verify before recording use.'};
+      op.discovery={reason,status:!queries?.length?'needs_public_queries':candidates.length?'inspection_required':'no_candidates',candidates,searches:searches.map(({candidates,...rest})=>rest),catalog_filters_relaxed:false,notice:'Inspect pinned source and license before applying. For a discovered skill, use catalog-open with the repository, --ref and --file.'};
     }
     result.coverage={catalog_matched:result.operations.filter(o=>o.candidates.some(c=>!rejected.has(c.id))).length,discovery_leads:result.operations.filter(o=>o.discovery?.candidates.length).length,unresolved:result.operations.filter(o=>!o.candidates.some(c=>!rejected.has(c.id))&&!o.discovery?.candidates.length).length};
     if(!result.coverage.catalog_matched&&result.coverage.discovery_leads)result.status='discovery_candidates_only';
@@ -253,18 +266,50 @@ export class Catalog {
     const {evidence,discovery_evidence,instruction_reads,contributions,...result}=saved;
     return this.discoverMissing(result,task,{...options,resume:true});
   }
-  async open(id, candidateID) {
+  async open(id, candidateID, {ref, file:skillPath}={}) {
     if(!traceID.test(id||'')||!candidateID)throw Error('Provide --trace TRACE_ID and a skill candidate ID');
     const file=path.join(this.root,'traces',id+'.json'),trace=await load(file,null);
-    const c=trace?.evidence?.[candidateID];
+    if(!trace)throw Error('Catalog trace not found');
+    if(ref!==undefined||skillPath!==undefined) {
+      const repo=candidateID;
+      const lead=Object.hasOwn(trace.discovery_evidence||{},repo)&&trace.discovery_evidence[repo];
+      if(!lead)throw Error('Repository was not discovered on this trace');
+      if(!/^[a-f0-9]{40}$/.test(ref||'')||typeof skillPath!=='string'||!/(^|\/)SKILL\.md$/.test(skillPath)){
+        throw Error('Opening a discovered skill requires --ref FULL_SHA and --file PATH/SKILL.md');
+      }
+      skillPath=safePath(skillPath);
+      candidateID=`${repo}:${skillPath}`;
+      const registered=trace.evidence?.[candidateID];
+      if(registered&&registered.commit!==ref)throw Error('Skill already has a different source pin on this trace');
+      if(!registered) {
+        const source=await this.client.readSource(repo,skillPath,ref,true);
+        if(source.commit!==ref||source.repo!==repo||source.path!==skillPath||!/^[a-f0-9]{40}$/.test(source.blob_sha||'')||source.truncated){
+          throw Error('Discovered skill source pin mismatch or incomplete instructions');
+        }
+        const frontmatter=/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(source.text)?.[1];
+        const name=/^name:[ \t]*["']?([a-z0-9-]+)["']?[ \t]*$/mi.exec(frontmatter||'')?.[1];
+        const description=skillDescription(source.text);
+        if(!name||!description)throw Error('Discovered SKILL.md needs name and description frontmatter');
+        const c={id:candidateID,name,repo,path:skillPath,commit:ref,blob_sha:source.blob_sha,
+          license:lead.license,source:`https://github.com/${repo}/blob/${ref}/${skillPath}`,
+          profile:{description},discovery_repo:repo,trending:lead.trending?[lead.trending]:[]};
+        trace.evidence={...trace.evidence,[candidateID]:c};
+        return this.saveInstructionRead(file,trace,c,source);
+      }
+    }
+    const c=Object.hasOwn(trace.evidence||{},candidateID)&&trace.evidence[candidateID];
     if(!c)throw Error('Skill candidate not found in this trace');
     const cached=trace.instruction_reads?.[candidateID];
     if(cached&&cached.commit===c.commit&&cached.blob_sha===c.blob_sha&&digest(cached.text)===cached.sha256)return {trace_id:id,id:candidateID,source:c.source,commit:c.commit,blob_sha:c.blob_sha,text:cached.text,cached:true};
     const source=await this.client.readSource(c.repo,c.path,c.commit,true);
     if(source.blob_sha!==c.blob_sha||source.commit!==c.commit||source.truncated)throw Error('Skill source pin mismatch or incomplete instructions');
+    return this.saveInstructionRead(file,trace,c,source);
+  }
+  async saveInstructionRead(file,trace,c,source) {
     const read={commit:source.commit,blob_sha:source.blob_sha,text:source.text,sha256:digest(source.text),opened_at:new Date().toISOString()};
-    trace.instruction_reads={...trace.instruction_reads,[candidateID]:read};await save(file,trace);
-    return {trace_id:id,id:candidateID,source:c.source,commit:c.commit,blob_sha:c.blob_sha,text:source.text,cached:false};
+    trace.instruction_reads={...trace.instruction_reads,[c.id]:read};
+    await save(file,trace);
+    return {trace_id:trace.trace_id,id:c.id,source:c.source,commit:c.commit,blob_sha:c.blob_sha,text:source.text,cached:false};
   }
   async detail(trace, ...ids) {
     if (!traceID.test(trace || '') || !ids.length || ids.some(id => !id)) {
@@ -302,13 +347,24 @@ export class Catalog {
     if(!traceID.test(event?.trace_id||'')) throw Error('Invalid trace_id');
     const p=path.join(this.root,'traces',event.trace_id+'.json'),trace=await load(p,null);
     const ids=new Set([...(trace?.operations.flatMap(o=>[...o.candidates,...(o.discovery?.candidates||[])].map(c=>c.id)) || []),...Object.keys(trace?.discovery_evidence||{})]);
+    for(const [id,skill] of Object.entries(trace?.evidence||{}))if(skill.discovery_repo)ids.add(id);
     const discoveryCards=new Map([...(trace?.operations.flatMap(o=>o.discovery?.candidates||[])||[]),...Object.values(trace?.discovery_evidence||{})].map(c=>[c.id,c]));
     const discovered=new Set([...(trace?.operations.flatMap(o=>(o.discovery?.candidates||[]).map(c=>c.id))||[]),...Object.keys(trace?.discovery_evidence||{})]);
     if(!Array.isArray(event.decisions)||!event.decisions.length) throw Error('Decisions required');
     for(const d of event.decisions) if(!ids.has(d.id)||!['used','rejected'].includes(d.status)||typeof d.reason!=='string'||(d.status==='used'&&(!d.artifacts?.length||!d.checks?.length))) throw Error('Each decision needs candidate id, status, reason; used needs artifacts and checks');
     for(const d of event.decisions)if(d.status==='used'&&discovered.has(d.id)&&(!/^[a-f0-9]{40}$/.test(d.source?.commit||'')||d.source?.repo!==d.id))throw Error('Used discovery candidates require inspected source.repo and full source.commit pin');
-    for(const d of event.decisions)if(d.status==='used'&&discoveryCards.get(d.id)?.license_review_required&&(!d.license_review||typeof d.license_review.license!=='string'||!d.license_review.license.trim()||['NOASSERTION','UNKNOWN'].includes(d.license_review.license)||typeof d.license_review.evidence!=='string'||!d.license_review.evidence.startsWith(`https://github.com/${d.id}/blob/${d.source.commit}/`)))throw Error('Unclassified GitHub license requires a caller license_review with license and pinned source evidence URL');
-    if(trace.selection_schema>=2)for(const d of event.decisions)if(Object.hasOwn(trace.evidence||{},d.id)){const read=trace.instruction_reads?.[d.id];if(read&&digest(read.text)!==read.sha256)throw Error('Stored skill instruction checksum mismatch');verifySkillDecision(d,trace.evidence[d.id],read);}
+    for(const d of event.decisions) {
+      if(d.status!=='used')continue;
+      const skill=trace.evidence?.[d.id];
+      const repo=skill?.discovery_repo||d.id;
+      const commit=skill?.commit||d.source?.commit;
+      const review=d.license_review;
+      if(discoveryCards.get(repo)?.license_review_required&&(!review||typeof review.license!=='string'||!review.license.trim()||['NOASSERTION','UNKNOWN'].includes(review.license)||typeof review.evidence!=='string'||!review.evidence.startsWith(`https://github.com/${repo}/blob/${commit}/`))){
+        throw Error('Unclassified GitHub license requires a caller license_review with license and pinned source evidence URL');
+      }
+      if(!skill&&discovered.has(d.id)&&d.applications!==undefined)throw Error('Use catalog-open to register the discovered SKILL.md and record applications under its returned skill ID');
+    }
+    for(const d of event.decisions)if(Object.hasOwn(trace.evidence||{},d.id)&&(trace.selection_schema>=2||trace.evidence[d.id].discovery_repo)){const read=trace.instruction_reads?.[d.id];if(read&&digest(read.text)!==read.sha256)throw Error('Stored skill instruction checksum mismatch');verifySkillDecision(d,trace.evidence[d.id],read);}
     const decisions=new Map((trace.host_reported_outcome?.decisions||[]).map(d=>[d.id,d]));
     for(const d of event.decisions)decisions.set(d.id,d);
     trace.host_reported_outcome={...event,recorded_at:new Date().toISOString(),decisions:[...decisions.values()]};trace.contributions=contributionSummary(trace);await save(p,trace);return {trace_id:event.trace_id,recorded:true,contributions:contributionSummary(trace,{compact:true}),trust:'Host-reported outcome; not independently executed by this command'};
@@ -328,7 +384,7 @@ export async function catalogCommand(command,args,opts) {
     await save(path.join(c.root,'connection.json'),{url});
     return {catalog_url:url,configured:true,note:'Configuration saved locally. Reachability is checked on the first lookup.'};
   }
-  if(command==='catalog-open')return c.open(opts.trace,args[0]);
+  if(command==='catalog-open')return c.open(opts.trace,args[0],opts);
   if(command==='catalog-detail') return c.detail(opts.trace,...args);
   if(command==='catalog-discover')return c.resumeDiscovery(opts.trace,await load(opts.file,null),opts);
   if(command==='catalog-route') {

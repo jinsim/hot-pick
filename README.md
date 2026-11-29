@@ -100,6 +100,8 @@ The default shortlist omits inline profiles. Use `catalog-detail --trace TRACE_I
 
 [Actual Trending skill application](examples/skill-guidance-video/README.html): an observed weekly rank-15 repository's pinned FFmpeg skill supplied four applied instructions. Its scripts produced an MP4 that passed ten independent metadata/layout checks and decoded 24 video frames in Chrome (the input decoded zero). Producer warnings and failed attempts are retained. This demonstrates application, **not a measured quality, time or token advantage** over working without hot-pick.
 
+[Specialist fallback in practice](examples/specialist-cottage/README.html) shows how separate modeling and web integration scopes recover a missing Blender skill, open its pinned entrypoint, export and reimport a GLB, and compare both cottages at the same browser camera.
+
 [Service and deployment guide](service/README.html) · [Catalog schemas and review workflow](skills/hot-pick/references/catalog.md)
 
 ## Operator setup and local development

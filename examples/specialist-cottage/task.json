@@ -1,0 +1,84 @@
+{
+  "operations": [
+    {
+      "intent": "Turn the woodland illustration into a crafted low-poly potting shed with an editable Blender source and a GLB.",
+      "keywords": [
+        "blender",
+        "model",
+        "modeling",
+        "silhouette",
+        "reference",
+        "mesh",
+        "glb"
+      ],
+      "guidance_need": {
+        "gap": "Author a low-poly mesh from a perspective reference and check its silhouette and materials.",
+        "expected_change": "A reference-led cottage with a reproducible GLB export and clean reimport.",
+        "required_signals": [
+          [
+            "blender",
+            "bpy"
+          ],
+          [
+            "model",
+            "modeling",
+            "modelling",
+            "retopology"
+          ],
+          [
+            "reference",
+            "references",
+            "concept",
+            "silhouette"
+          ]
+        ]
+      },
+      "constraints": [
+        "Original illustration",
+        "Web GLB",
+        "Local Blender"
+      ],
+      "discovery_queries": [
+        "blender game skills in:name",
+        "blender \"game-ready 3D assets\" \"reference\" in:readme"
+      ],
+      "max_per_repo": 1
+    },
+    {
+      "intent": "Put the GLB in the existing plain HTML Three.js village and compare both cottages at the same camera.",
+      "keywords": [
+        "webgl",
+        "browser",
+        "camera",
+        "three",
+        "renderer",
+        "scene",
+        "glb"
+      ],
+      "guidance_need": {
+        "gap": "Integrate a model without changing the shared scene and comparison camera.",
+        "expected_change": "Switch cottages with identical perspective and lighting and verify both in Chrome.",
+        "required_signals": [
+          [
+            "webgl",
+            "three"
+          ],
+          [
+            "camera",
+            "scene",
+            "renderer"
+          ]
+        ]
+      },
+      "constraints": [
+        "Reuse existing Three.js",
+        "No framework change",
+        "Same camera and lighting"
+      ],
+      "discovery_queries": [
+        "three webgl camera browser game agent skills in:readme"
+      ],
+      "max_per_repo": 1
+    }
+  ]
+}

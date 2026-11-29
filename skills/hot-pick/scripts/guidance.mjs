@@ -5,7 +5,15 @@ export function guidanceNeed(op){
  if(op.guidance_need===undefined)return undefined;
  const n=op.guidance_need;
  if(!n||!nonempty(n.gap,600)||!nonempty(n.expected_change,600))throw Error('guidance_need requires concise gap and expected_change');
- return {gap:n.gap,expected_change:n.expected_change};
+ const signals=n.required_signals;
+ if(signals!==undefined&&(!Array.isArray(signals)||!signals.length||signals.length>4||signals.some(
+  group=>!Array.isArray(group)||!group.length||group.length>6||group.some(term=>!nonempty(term,64)||!/^[\p{L}\p{N}]+$/u.test(term))
+ )))throw Error('guidance_need.required_signals needs 1–4 groups of 1–6 single-word alternatives');
+ return {gap:n.gap,expected_change:n.expected_change,...(signals?{required_signals:signals.map(group=>[...new Set(group.map(term=>term.toLowerCase()))])}:{})};
+}
+
+export function matchesGuidance(terms, signals) {
+ return !signals || signals.every(group=>group.some(term=>terms.has(term)));
 }
 export function verifySkillDecision(d,candidate,read){
  if(d.status==='rejected'){
@@ -32,7 +40,7 @@ export function contributionSummary(trace,{compact=false}={}){
   if(d.status!=='used')continue;
   const c=trace.evidence?.[d.id];
   if(!c){projects.push({id:d.id,source:d.source});continue;}
-  skills.push({id:d.id,repo:c.repo,commit:c.commit,source:c.source,...(compact?{application_count:d.applications?.length||0}:{applications:d.applications||[]}),source_opened:!!trace.instruction_reads?.[d.id],instruction_mapping_verified:trace.selection_schema>=2,trending:c.trending||[]});
+  skills.push({id:d.id,repo:c.repo,commit:c.commit,source:c.source,...(c.discovery_repo?{origin:'github_discovery'}:{}),...(compact?{application_count:d.applications?.length||0}:{applications:d.applications||[]}),source_opened:!!trace.instruction_reads?.[d.id],instruction_mapping_verified:trace.selection_schema>=2||!!c.discovery_repo,trending:c.trending||[]});
  }
  return {skills,projects,trust:'Source quotes and artifact/check references are validated for new traces; effects are host-reported. Repository Trending is not individual skill usage.'};
 }

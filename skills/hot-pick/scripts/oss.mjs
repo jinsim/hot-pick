@@ -85,16 +85,22 @@ export class OSS extends HotPick {
       license: r.license?.spdx_id || null, pushed_at: r.pushed_at, topics: r.topics || [],
       github_search_rank: i + 1, discovery: 'github_task_search', trending: byRepo.get(r.full_name.toLowerCase()) || null
     }));
-    // Supplement recall from real Trending cards. This lexical check is not a semantic verdict.
-    const words = query.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+    // A Trending card cannot prove GitHub filters such as in:name, topic or stars.
+    // Unfiltered cards can supplement the search, but must match the task terms.
+    const hasSearchQualifier = /(?:^|\s)-?[a-z][\w-]*:/i.test(query);
+    const words = (query.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).filter(word => word.length > 2);
     const seen = new Set(candidates.map(c => c.repo.toLowerCase()));
-    for (const r of trend?.repositories || []) {
-      const corpus = `${r.repo} ${r.description}`.toLowerCase();
-      if (!seen.has(r.repo.toLowerCase()) && words.some(w => w.length > 2 && corpus.includes(w))) candidates.push({ ...r, stars: r.total_stars, trending: r, discovery: 'trending_lexical_candidate', github_search_rank: null });
+    candidates.sort((a, b) => Number(!!b.trending) - Number(!!a.trending) || a.github_search_rank - b.github_search_rank);
+    if (!hasSearchQualifier && words.length) {
+      for (const r of trend?.repositories || []) {
+        const terms = new Set(`${r.repo} ${r.description}`.toLowerCase().match(/[\p{L}\p{N}]+/gu));
+        if (!seen.has(r.repo.toLowerCase()) && words.every(word => terms.has(word))) {
+          candidates.push({ ...r, stars: r.total_stars, trending: r, discovery: 'trending_lexical_candidate', github_search_rank: null });
+        }
+      }
     }
-    candidates.sort((a, b) => Number(!!b.trending) - Number(!!a.trending) || (a.github_search_rank ?? Infinity) - (b.github_search_rank ?? Infinity));
     return { query, ...this.freshness(url), candidates: candidates.slice(0, limit), trending_source: trend?.source || null,
-      ranking: 'Trending matches first, then GitHub relevance. Host must inspect task fit; absence from this page is not proof of no momentum.', application_required: true };
+      ranking: 'GitHub search hits first, with observed Trending hits promoted within that set. Matching Trending-only cards can supplement unfiltered queries. Host must verify fit.', application_required: true };
   }
   async repository(source, { ref, details = false } = {}) {
     const repo = repoID(source), meta = await this.resolve(repo, ref);

@@ -12,7 +12,7 @@ test('Trending extracts real period counts; high all-time stars are separate', (
   assert.equal(parseTrending(card, { since: 'daily' })[0].period_stars, null);
   assert.throws(() => parseTrending('<html>Login required</html>'), { code: 'trending_unavailable' });
 });
-test('discovery merges Trending with task search and caches both across calls', async t => {
+test('discovery appends relevant Trending-only cards and caches both sources', async t => {
   const f = await fixture(t);
   const calls = [];
   const c = new OSS({ cache: f.dir, fetch: async (url, init) => {
@@ -21,8 +21,27 @@ test('discovery merges Trending with task search and caches both across calls', 
     return new Response(JSON.stringify({ items: [{ full_name: 'other/popular', stargazers_count: 999999, archived: false, fork: false }], incomplete_results: false }));
   }});
   const r = await c.discover('HTML parsing');
-  assert.equal(r.candidates[0].repo, 'example/design'); assert.equal(r.candidates[1].trending, null);
+  assert.equal(r.candidates[0].repo, 'other/popular');
+  assert.equal(r.candidates[1].repo, 'example/design');
+  assert.equal(r.candidates[1].trending.rank, 1);
   await c.discover('HTML parsing'); assert.equal(calls.length, 2);
+});
+test('generic Trending terms cannot displace specialist matches or bypass a GitHub qualifier', async t => {
+  const f = await fixture(t);
+  const specialty = 'specialist/game-ui-skill';
+  const trending = [
+    card.replace('HTML parsing library', 'Popular agent skill'),
+    card.replaceAll('example/design', 'other/cozy').replace('HTML parsing library', 'Cozy game styling'),
+  ].join('');
+  const c = new OSS({ cache: f.dir, fetch: async url => {
+    if (url.includes('/trending')) return new Response(trending);
+    return new Response(JSON.stringify({ items: [{ full_name: specialty }] }));
+  }});
+  const narrow = await c.discover('game-ui-skill in:name', {limit:1});
+  assert.equal(narrow.candidates[0].repo, specialty);
+  assert.deepEqual((await c.discover('cozy game skill')).candidates.map(c => c.repo), [specialty]);
+  assert.deepEqual((await c.discover('cozy game in:name')).candidates.map(c => c.repo), [specialty]);
+  assert.deepEqual((await c.discover('cozy game')).candidates.map(c => c.repo), [specialty, 'other/cozy']);
 });
 test('Trending outages do not invent trend signals or mask search failures', async t => {
   const f = await fixture(t);

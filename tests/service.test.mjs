@@ -8,6 +8,8 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createCatalogServer } from '../service/server.mjs';
 import { MAX_SNAPSHOT_BYTES } from '../service/snapshot.mjs';
+import { encodeCatalog } from '../skills/hot-pick/scripts/catalog-budget.mjs';
+import { splitCatalog, validateIndex } from '../skills/hot-pick/scripts/catalog-index.mjs';
 
 const time = '2026-11-07T05:00:00.000Z';
 const repo = 'example/skills';
@@ -29,6 +31,33 @@ const snapshot = {
     { repo, rank: 1, since: 'weekly', language_filter: null, period_stars: 3, total_stars: 42 }
   ] } }
 };
+
+test('oversized catalogs preserve every pin and fill a UTF-8 byte budget with bounded excerpts', () => {
+  const input = structuredClone(snapshot);
+  const secondPath = 'tools/layout/SKILL.md';
+  const secondId = `${repo}:${secondPath}`;
+  input.cards[secondId] = { ...structuredClone(card), id: secondId, skill_path: secondPath,
+    source: `https://github.com/${repo}/blob/${commit}/${secondPath}` };
+  const minimum = Buffer.byteLength(JSON.stringify(input));
+  for (const value of Object.values(input.cards)) {
+    value.profile.situations.push(...Array.from({length:12},(_,i)=>({line:10+i,text:'키보드 포커스 '.repeat(10)})));
+  }
+  const budget = minimum + 700;
+  assert.ok(Buffer.byteLength(JSON.stringify(input)) > budget);
+  const {data, omittedExcerpts} = encodeCatalog(input,budget);
+  assert.ok(Buffer.byteLength(data) <= budget);
+  assert.ok(omittedExcerpts > 0);
+  const result = JSON.parse(data);
+  assert.deepEqual(Object.keys(result.cards),[id,secondId]);
+  for (const [key,value] of Object.entries(result.cards)) {
+    assert.equal(value.commit,input.cards[key].commit);
+    assert.equal(value.blob_sha,input.cards[key].blob_sha);
+    assert.equal(value.profile.description,input.cards[key].profile.description);
+    assert.ok(value.profile.situations.length > 1);
+    assert.equal(input.cards[key].profile.situations.length,13);
+  }
+  assert.equal(Object.keys(validateIndex(splitCatalog(result).index).cards).length,2);
+});
 
 async function fixture(t) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'hot-pick-service-'));

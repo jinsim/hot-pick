@@ -3,7 +3,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Catalog } from '../skills/hot-pick/scripts/catalog.mjs';
-import { readPublicSnapshot } from './snapshot.mjs';
+import { MAX_SNAPSHOT_BYTES, readPublicSnapshot } from './snapshot.mjs';
 
 const repoFile = name => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const cache = path.resolve(process.env.CATALOG_CACHE || '/data/cache');
@@ -26,7 +26,9 @@ const stage = await fs.mkdtemp(path.join(path.dirname(output), '.catalog-export-
 try {
   const candidate = path.join(stage, 'catalog.json');
   await new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [repoFile('scripts/catalog-export.mjs'), '--cache', cache, '--out', candidate],
+    const budget = MAX_SNAPSHOT_BYTES - 2 * 1024 * 1024;
+    const child = spawn(process.execPath, [repoFile('scripts/catalog-export.mjs'),
+      '--cache', cache, '--out', candidate, '--max-bytes', String(budget)],
       { stdio: 'inherit', env: { ...process.env, GITHUB_TOKEN: undefined } });
     child.once('error', reject);
     child.once('close', (code, signal) => {

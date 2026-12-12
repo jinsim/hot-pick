@@ -61,11 +61,16 @@ export class Catalog {
     let processed=0, unchangedRepositories=0, repositoriesSynced=0;
     try {
       const state=await this.state();
+      const excluded = new Set((config.exclude_repositories || []).map(repo => parseSource(repo).repo.toLowerCase()));
+      const allowed = repo => !excluded.has(repo.toLowerCase());
+      for (const [id, card] of Object.entries(state.cards)) if (!allowed(card.repo)) delete state.cards[id];
+      for (const repo of Object.keys(state.repositories)) if (!allowed(repo)) delete state.repositories[repo];
       for (const scope of config.trending || []) {
         try { const t=await this.client.trending(scope); const key=t.source; state.trends[key]={checked_at:t.data_checked_at,repositories:t.repositories}; }
         catch(e) {errors.push({phase:'trending',message:e.message});}
       }
-      const seeds=(config.repositories || []).map(r=>parseSource(r).repo);
+      for (const trend of Object.values(state.trends)) trend.repositories = trend.repositories.filter(row => allowed(row.repo));
+      const seeds=(config.repositories || []).map(r=>parseSource(r).repo).filter(allowed);
       const observed=config.include_observed === false ? [] : Object.values(state.trends).flatMap(t=>t.repositories.map(r=>r.repo));
       const repos=[...new Set([...seeds,...observed])];
       // Least recently inspected first prevents starvation when the budget is small.

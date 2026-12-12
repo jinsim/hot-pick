@@ -4,6 +4,7 @@
   "max_repositories_per_sync": 8,
   "max_skills_per_repository": 40,
   "prewarm": false,
+  "exclude_repositories": ["SnailSploit/Claude-Red"],
   "repositories": [
     "nextlevelbuilder/ui-ux-pro-max-skill",
     "anthropics/skills",

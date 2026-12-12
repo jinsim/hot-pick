@@ -227,6 +227,22 @@ test('catalog-open rejects mismatched blobs and preserves old trace compatibilit
  const file=path.join(c.root,'event.json');await fs.writeFile(file,JSON.stringify({trace_id:r.trace_id,decisions:[{id:'guide',status:'used',reason:'Legacy caller',artifacts:['file'],checks:['check']}]}));const old=await c.record(file);assert.equal(old.contributions.skills[0].instruction_mapping_verified,false);
 });
 
+test('an excluded repository is removed from restored inventory and does not get collected again', async t => {
+  const c = await fixture(t);
+  const repo = 'example/excluded';
+  const url = 'https://github.com/trending?since=weekly';
+  await c.publish({schema:1,cards:{old:{...card('old','description: focus'),repo}},
+    repositories:{[repo]:{}},trends:{}});
+  c.client.trending=async()=>({source:url,data_checked_at:'2026-12-20T00:00:00Z',
+    repositories:[{repo:'Example/Excluded',rank:1}]});
+  c.client.resolve=async()=>assert.fail('Excluded repository must not be requested');
+  await c.sync({interval_seconds:1800,repositories:[repo],exclude_repositories:[repo],trending:[{since:'weekly'}]});
+  const state=await c.state();
+  assert.deepEqual(state.cards,{});
+  assert.deepEqual(state.repositories,{});
+  assert.deepEqual(state.trends[url].repositories,[]);
+});
+
 test('a broad web rendering hit does not suppress discovery for a separate model authoring operation', async t => {
   const c = await fixture(t);
   const viewer = card('web-glb', 'description: Load GLB models in a web renderer with a camera\n# Use Blender modeling references');

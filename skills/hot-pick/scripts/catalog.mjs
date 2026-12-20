@@ -403,7 +403,7 @@ export async function catalogCommand(command,args,opts) {
     // Verified public deployment is the zero-configuration bootstrap for a new reader.
     // An existing operator/local inventory remains local unless explicitly connected.
     const local=configured?null:await load(path.join(c.root,'routing.json'),null)||await c.state();
-    const remote=configured||(Object.keys(local.cards).length?null:'https://jinsim-hot-pick.web.app/index.json');
+    const remote=configured||(Object.keys(local.cards).length?null:'https://jinsim.github.io/hot-pick/index.json');
     if(!remote){const result=await c.route(task,null,null,opts.details);return opts.discover?c.discoverMissing(result,task,opts):result;}
     const url=catalogURL(remote);
     // Dedicated client never forwards GitHub credentials to a catalog endpoint.

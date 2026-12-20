@@ -41,8 +41,8 @@ test('remote detail needs only the saved trace and exposes no private snapshot f
 
 test('a fresh cache bootstraps the verified public index without per-session connection setup',async t=>{
  const cache=await fs.mkdtemp(path.join(os.tmpdir(),'hp-bootstrap-'));t.after(()=>fs.rm(cache,{recursive:true,force:true}));const file=path.join(cache,'task.json');await fs.writeFile(file,JSON.stringify({operations:[{intent:'private untouched text',keywords:['keyboard','focus']}]}));
- const r=await catalogCommand('catalog-route',[],{cache,file,fetch:async(url,init)=>{assert.equal(url,'https://jinsim-hot-pick.web.app/index.json');assert.equal(init.headers.Authorization,undefined);assert.equal(init.body,undefined);return Response.json(publicSnapshot(source()));}});
- assert.equal(r.catalog_origin,'https://jinsim-hot-pick.web.app/index.json');assert.equal(r.operations[0].candidates[0].name,'ui');
+ const r=await catalogCommand('catalog-route',[],{cache,file,fetch:async(url,init)=>{assert.equal(url,'https://jinsim.github.io/hot-pick/index.json');assert.equal(init.headers.Authorization,undefined);assert.equal(init.body,undefined);return Response.json(publicSnapshot(source()));}});
+ assert.equal(r.catalog_origin,'https://jinsim.github.io/hot-pick/index.json');assert.equal(r.operations[0].candidates[0].name,'ui');
 });
 test('an unavailable cold catalog does not block explicit public GitHub fallback or conceal the outage',async t=>{
  const cache=await fs.mkdtemp(path.join(os.tmpdir(),'hp-bootstrap-outage-'));t.after(()=>fs.rm(cache,{recursive:true,force:true}));const file=path.join(cache,'task.json');await fs.writeFile(file,JSON.stringify({operations:[{intent:'private task',keywords:['geojson'],discovery_queries:['geospatial engine']}]}));

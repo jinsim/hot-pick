@@ -7,7 +7,7 @@ async function pages(endpoint,key){let all=[];for(let page=1;page<=20;page++){co
 const issues=await pages(`repos/${repository}/issues?state=all`);
 const runs=api(`repos/${repository}/actions/workflows/catalog.yml/runs?per_page=10`).workflow_runs;
 let index,availability_error;
-try{const r=await fetch('https://jinsim-hot-pick.web.app/index.json',{signal:AbortSignal.timeout(20000),cache:'no-store'});if(!r.ok)throw Error(`HTTP ${r.status}`);index=await r.json();}catch(e){availability_error=e.message;}
+try{const r=await fetch('https://jinsim.github.io/hot-pick/index.json',{signal:AbortSignal.timeout(20000),cache:'no-store'});if(!r.ok)throw Error(`HTTP ${r.status}`);index=await r.json();}catch(e){availability_error=e.message;}
 const report={checked_at:new Date().toISOString(),health:health(index,runs),usage:usage(issues)};
 report.external_scheduler=JSON.parse(await fs.readFile(new URL('./scheduler.json',import.meta.url),'utf8'));
 const expiryWarning=credentialWarning(report.external_scheduler.credential_expires_on);

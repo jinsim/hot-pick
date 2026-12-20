@@ -21,17 +21,19 @@ concurrency:
 jobs:
   collect:
     if: github.repository == 'jinsim/hot-pick' && github.ref == 'refs/heads/main'
+    environment: github-pages
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
       contents: read
+      pages: write
       id-token: write
       actions: write # Remove only superseded collector caches.
     env:
       CATALOG_CACHE: ${{ github.workspace }}/.hot-pick/cache
       CATALOG_FILE: ${{ github.workspace }}/.hot-pick/published/catalog.json
       CATALOG_CONFIG: ${{ github.workspace }}/config/catalog-cloud.json
-      CATALOG_URL: https://jinsim-hot-pick.web.app/catalog.json
+      CATALOG_URL: https://jinsim.github.io/hot-pick/catalog.json
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -75,21 +77,13 @@ jobs:
             | while read -r cache_id; do
                 gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/caches/$cache_id"
               done
-      - name: Obtain short-lived Google credential
-        id: auth
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+      - name: Prepare validated public files
+        run: node service/pages.mjs "$CATALOG_FILE" "$RUNNER_TEMP/public"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          workload_identity_provider: projects/166875007187/locations/global/workloadIdentityPools/hot-pick-github/providers/github
-          service_account: hot-pick-publisher@jinsim-hot-pick.iam.gserviceaccount.com
-          project_id: jinsim-hot-pick
-          token_format: access_token
-          access_token_lifetime: 600s
-          create_credentials_file: false
-          export_environment_variables: false
-      - name: Publish validated public catalog
-        env:
-          HOT_PICK_GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
-        run: node service/firebase-publish.mjs jinsim-hot-pick "$CATALOG_FILE"
+          path: ${{ runner.temp }}/public
+          retention-days: 1
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
       - name: Verify live hash and HTTP caching
         run: node service/verify-publication.mjs "$CATALOG_FILE" "$CATALOG_URL"
       - name: Record collection evidence

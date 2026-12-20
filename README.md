@@ -82,15 +82,15 @@ The operator's scheduled pipeline collects changed GitHub metadata and source fi
 Users connect the skill to the published catalog:
 
 ```sh
-npm run hot-pick -- catalog-connect --catalog-url https://jinsim-hot-pick.web.app/index.json
+npm run hot-pick -- catalog-connect --catalog-url https://jinsim.github.io/hot-pick/index.json
 npm run hot-pick -- catalog-route --file examples/quickstart/task.json
 ```
 
 The URL above is the public operator catalog; self-hosters can substitute their own URL. The client downloads a compact search index, reuses it with TTL/ETag caching and matches task operations locally. Full evidence is fetched only for selected candidates by `catalog-detail`, checked against its content hash, and cached for offline reuse. Existing `/catalog.json` connections remain supported. See [lazy catalog implementation and measurements](docs/lazy-catalog.html). The current agent summarizes the task once, checks fit and selects candidates. User prompts and selection traces stay local.
 
-The public catalog is served by Firebase Hosting and updated by a [cloud collector](.github/workflows/catalog.yml) on standard GitHub Actions runners. It is scheduled at minutes 7 and 37 of each hour and works while the operator's computer is off. It restores cached GitHub data, checks commit changes, fetches missing blobs and publishes a validated snapshot. Neither collection nor publication calls an LLM. Google access uses short-lived workload identity credentials, not a saved service-account key.
+The public catalog is served by GitHub Pages and updated by a [cloud collector](.github/workflows/catalog.yml) on standard GitHub Actions runners. It is scheduled at minutes 7 and 37 of each hour and works while the operator's computer is off. It restores cached GitHub data, checks commit changes, fetches missing blobs and publishes a validated snapshot. Neither collection nor publication calls an LLM.
 
-The collector uses free standard runners in this public repository; the Firebase project has no linked billing account. Cache storage is bounded, and old caches and Hosting releases are retained only briefly. GitHub may delay scheduled jobs or disable schedules after prolonged repository inactivity; the last good catalog remains available during collection failures. See the [cloud operator guide and verification](docs/cloud-collector.html).
+The collector uses free standard runners in this public repository; the Firebase project has no linked billing account. Cache storage is bounded, and old caches and Pages artifacts are retained only briefly. GitHub may delay scheduled jobs or disable schedules after prolonged repository inactivity; the last good catalog remains available during collection failures. See the [cloud operator guide and verification](docs/cloud-collector.html).
 
 **Automatic refresh verified (2026-11-08 11:03 KST):** Two genuine `schedule` runs completed at approximately 06:04 and 09:31 KST. The [latest scheduled run](https://github.com/jinsim/hot-pick/actions/runs/42430095575) restored the preceding cache, collected without an LLM, and published 1,651 cards (up from 1,600). Both runs verified the live SHA-256 and conditional HTTP 304; an independent live recheck also passed. The observed run gap was 3 hours 27 minutes, so the configured 30-minute cadence is **not guaranteed**. The local collector remains disabled. Billing remains disabled; free-quota exhaustion must not trigger a paid fallback.
 
